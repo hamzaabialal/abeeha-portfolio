@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>n8n Payout &amp; Accounting Automation Case Study | Abeeha Aamir</title>
+  <meta name="description" content="Case study: nine connected n8n workflows that automate reservation intake, owner payouts, fee segregation, QuickBooks sync and monthly PDF statements for Hostyo.">
+  <meta name="author" content="Abeeha Aamir">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="n8n Payout &amp; Accounting Automation Case Study">
+  <meta property="og:description" content="How nine production n8n workflows took a short-term rental business from manual owner payouts to an automated, self-checking payout and accounting pipeline.">
+  <meta property="og:image" content="../../assets/images/projects/n8n-automation/n8n-eligibility-scheduler-worker.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Mr+Dafoe&family=Poppins:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../assets/projects.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="site-nav">
+    <div class="site-nav__bar">
+      <a class="site-nav__logo" href="../../index.html" aria-label="Abeeha Aamir — home">Abeeha.</a>
+      <nav aria-label="Main">
+        <ul class="site-nav__links">
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../services.html">Services</a></li>
+          <li><a href="../../about.html">About me</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--light" href="../../contact.html">Let's talk</a>
+      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>
+      </button>
+    </div>
+    <div class="site-nav__menu" id="mobile-menu">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../services.html">Services</a></li>
+        <li><a href="../../about.html">About me</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="../">All projects</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <a class="back-link" href="../">← Back to Projects</a>
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../">Projects</a></li>
+            <li aria-current="page">n8n Automation</li>
+          </ol>
+        </nav>
+
+        <h1 class="display">
+          <span class="display__script">Case Study</span>
+          <span class="display__main">n8n Automation</span>
+          <span class="hero__subtitle">Payout &amp; Accounting Workflows for Hostyo</span>
+        </h1>
+
+        <p class="hero__lead">
+          Nine connected, production n8n workflows that run Hostyo's money operations end to end:
+          new reservations come in from Hostex, eligible stays are paid out to property owners,
+          fees are split into internal accounts, everything is synced to QuickBooks and owners
+          receive a monthly PDF statement — with duplicate protection, retries and email alerts at every step.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--light" href="#workflows">View the workflows</a>
+          <a class="btn btn--ghost" href="#pipeline">How they connect</a>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Client</dt><dd>Hostyo</dd></div>
+          <div><dt>Industry</dt><dd>Short-term rental property management</dd></div>
+          <div><dt>Platform</dt><dd>n8n (self-hosted)</dd></div>
+          <div><dt>Scope</dt><dd>9 production workflows</dd></div>
+          <div><dt>Services</dt><dd>Workflow automation &amp; API integration</dd></div>
+        </dl>
+
+        <figure class="hero__shot hero__shot--dark reveal">
+          <img src="../../assets/images/projects/n8n-automation/n8n-eligibility-scheduler-worker.webp"
+               width="1564" height="690"
+               alt="n8n Eligibility &amp; Scheduler Worker workflow: schedule trigger, Notion lookups, a 3-day eligibility filter, a loop that fetches each property's IBAN and calls the owner payout workflow"
+               fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="section section--tight" aria-label="Project story">
+      <div class="container">
+        <article class="story reveal" id="challenge">
+          <div>
+            <p class="eyebrow-num">01</p>
+            <h2>The Challenge</h2>
+          </div>
+          <div class="story__body">
+            <p>Hostyo collects guest payments for dozens of properties and then has to pay each owner their share, move management, cleaning and service fees into the right internal accounts, and record every movement in the books.</p>
+            <p>Doing this by hand meant checking bookings one by one, typing bank transfers, copying numbers into QuickBooks and building owner statements every month. It was slow, easy to get wrong, and a duplicated or missed payment is expensive to fix.</p>
+          </div>
+        </article>
+
+        <article class="story reveal" id="solution">
+          <div>
+            <p class="eyebrow-num">02</p>
+            <h2>What We Built</h2>
+          </div>
+          <div class="story__body">
+            <p>A set of small, focused n8n workflows that call each other, with Notion as the single source of truth for reservations, properties and payout status.</p>
+            <h3>Built-in safeguards</h3>
+            <ul class="features">
+              <li>Duplicate protection: SQL event log for webhooks and idempotency keys for every transfer</li>
+              <li>Payments confirmed against the bank's transaction list before anything is marked paid</li>
+              <li>Automatic OAuth token refresh before each banking and accounting call</li>
+              <li>Waits and retries for slow or failed transfers, plus a separate recovery workflow</li>
+              <li>Mailgun email alerts whenever a step fails, so nothing fails silently</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pipeline -->
+    <section class="section section--tight" id="pipeline" aria-labelledby="pipeline-title">
+      <div class="container">
+        <div class="card reveal">
+          <div class="section-head">
+            <h2 class="display display--on-light" id="pipeline-title">
+              <span class="display__script">How They</span>
+              <span class="display__main">Connect</span>
+            </h2>
+            <p>Each workflow does one job and hands off to the next, so a failure in one step can be retried on its own without re-running the whole chain.</p>
+          </div>
+          <ol class="pipeline">
+            <li><span class="pipeline__num">1</span><strong>Reservation in</strong>Hostex webhook saves new and changed bookings to Notion.</li>
+            <li><span class="pipeline__num">2</span><strong>Eligibility check</strong>A scheduled worker picks the stays that are ready to be paid.</li>
+            <li><span class="pipeline__num">3</span><strong>Owner payout</strong>The owner's share is sent to their IBAN and confirmed.</li>
+            <li><span class="pipeline__num">4</span><strong>Fee segregation</strong>Management, cleaning and service fees move to internal accounts.</li>
+            <li><span class="pipeline__num">5</span><strong>Books &amp; reports</strong>QuickBooks is updated and owners get a monthly PDF statement.</li>
+          </ol>
+          <p class="pipeline__note">Two recovery workflows — <strong>Payouts On Hold</strong> and <strong>Owner Payouts for Errored</strong> — re-check anything that did not complete and feed it back into steps 3 and 4.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflows -->
+    <section class="section" id="workflows" aria-labelledby="workflows-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="display" id="workflows-title">
+            <span class="display__script">The</span>
+            <span class="display__main">Workflows</span>
+          </h2>
+          <p>Screenshots of every workflow from the live n8n editor, in the order money moves through them. Select a screenshot to enlarge it.</p>
+        </div>
+
+        <div class="workflows">
+          <article class="workflow reveal" id="wf-hostex-webhook">
+            <button class="workflow__shot" type="button" data-lightbox data-caption="Hostex Webhook — Reservation Events Only (No Duplicates)">
+              <img src="../../assets/images/projects/n8n-automation/n8n-hostex-reservation-webhook.webp" width="1564" height="690" loading="lazy"
+                   alt="n8n Hostex Webhook workflow: webhook trigger, SQL duplicate check, switch by event type and branches that create or update reservations in Notion and send Mailgun alerts">
+            </button>
+            <div class="workflow__body">
+              <span class="workflow__num">01</span>
+              <h3>Hostex Webhook — Reservation Events</h3>
+              <p class="workflow__trigger">Trigger: Hostex webhook</p>
+              <p>Receives every reservation event from Hostex (new booking, update, cancellation). Each event is checked against a SQL log first so the same event is never processed twice, then routed by type to create or update the reservation and property records in Notion. Cancellations update the payout status, and any failure sends a Mailgun alert.</p>
+              <ul class="chips"><li>Webhook</li><li>SQL</li><li>Notion</li><li>Mailgun</li></ul>
+            </div>
+          </article>
+
+          <article class="workflow reveal" id="wf-eligibility">
+            <button class="workflow__shot" type="button" data-lightbox data-caption="Eligibility &amp; Scheduler Worker">
+              <img src="../../assets/images/projects/n8n-automation/n8n-eligibility-scheduler-worker.webp" width="1564" height="690" loading="lazy"
+                   alt="n8n Eligibility and Scheduler Worker workflow: schedule trigger, Notion database queries, a filter by 3-day rule and eligibility, a loop that fetches property IBANs and calls the payout workflow">
+            </button>
+            <div class="workflow__body">
+              <span class="workflow__num">02</span>
+              <h3>Eligibility &amp; Scheduler Worker</h3>
+              <p class="workflow__trigger">Trigger: schedule</p>
+              <p>Runs on a schedule and decides which reservations are ready to be paid. It loads reservations from Notion, applies the 3-day rule (a payout is only released a set number of days after check-in) and the eligibility checks, then loops over each eligible stay, fetches the property's bank details (IBAN) and hands it to the Owner Payout Flow.</p>
+              <ul class="chips"><li>Schedule</li><li>Notion</li><li>JavaScript</li><li>Sub-workflow</li></ul>
+            </div>
+          </article>
+
+          <article class="workflow workflow--pair reveal" id="wf-owner-payout">
+            <div class="workflow__shots">
+              <button class="workflow__shot" type="button" data-lightbox data-caption="Owner Payout Flow — full workflow">
+                <img src="../../assets/images/projects/n8n-automation/n8n-owner-payout-flow.webp" width="1564" height="690" loading="lazy"
+                     alt="n8n Owner Payout Flow: idempotency key, token refresh, counterparty creation, payment, wait and transaction check branches">
+              </button>
+              <button class="workflow__shot" type="button" data-lightbox data-caption="Owner Payout Flow — payment and confirmation branches">
+                <img src="../../assets/images/projects/n8n-automation/n8n-owner-payout-flow-detail.webp" width="1564" height="690" loading="lazy"
+                     alt="n8n Owner Payout Flow, second view: send payment, wait, check transaction, update Notion and call the internal segregation workflow">
+              </button>
+            </div>
+            <div class="workflow__body">
+              <span class="workflow__num">03</span>
+              <h3>Owner Payout Flow</h3>
+              <p class="workflow__trigger">Trigger: called by the Eligibility worker</p>
+              <p>Pays the property owner. It generates an idempotency key, refreshes the bank API token, creates or updates the owner as a payment counterparty, then sends the transfer. After a short wait it reads the bank's transactions to confirm the payment really went through, updates the reservation in Notion, emails a failure alert if needed and finally calls the Internal Segregation Flow.</p>
+              <ul class="chips"><li>Banking API</li><li>Idempotency keys</li><li>Notion</li><li>Mailgun</li></ul>
+            </div>
+          </article>
+
+          <article class="workflow reveal" id="wf-segregation">
+            <button class="workflow__shot" type="button" data-lightbox data-caption="Internal Segregation Flow">
+              <img src="../../assets/images/projects/n8n-automation/n8n-internal-segregation-flow.webp" width="1564" height="690" loading="lazy"
+                   alt="n8n Internal Segregation Flow: token refresh, idempotency keys, send payment to management, cleaning and service fee accounts with waits, checks, Notion updates and Mailgun alerts">
+            </button>
+            <div class="workflow__body">
+              <span class="workflow__num">04</span>
+              <h3>Internal Segregation Flow</h3>
+              <p class="workflow__trigger">Trigger: called by the payout workflows</p>
+              <p>Splits the rest of each booking's money into Hostyo's internal accounts: management fee, cleaning fee and service fee. Every transfer gets its own idempotency key, waits and is checked before moving on, and the result of each step is written back to Notion. If any transfer fails, a Mailgun alert names the reservation and the step.</p>
+              <ul class="chips"><li>Banking API</li><li>Wait &amp; retry</li><li>Notion</li><li>Mailgun</li></ul>
+            </div>
+          </article>
+
+          <article class="workflow reveal" id="wf-on-hold">
+            <button class="workflow__shot" type="button" data-lightbox data-caption="Payouts Events For On Hold">
+              <img src="../../assets/images/projects/n8n-automation/n8n-payouts-on-hold.webp" width="1564" height="690" loading="lazy"
+                   alt="n8n Payouts Events For On Hold workflow: schedule trigger, Notion query, token refresh, get all transactions, mark paid, email via Resend and call the internal segregation flow">
+            </button>
+            <div class="workflow__body">
+              <span class="workflow__num">05</span>
+              <h3>Payouts Events For On Hold</h3>
+              <p class="workflow__trigger">Trigger: schedule</p>
+              <p>Picks up payouts that were put on hold. It refreshes the bank tokens, pulls all recent transactions and matches them to the held payouts. Anything found is marked as paid in Notion, the owner is emailed through the Resend API, and the reservation continues into the Internal Segregation Flow.</p>
+              <ul class="chips"><li>Schedule</li><li>Banking API</li><li>Notion</li><li>Resend</li></ul>
+            </div>
+          </article>
+
+          <article class="workflow reveal" id="wf-errored">
+            <button class="workflow__shot" type="button" data-lightbox data-caption="Owner Payouts for Errored">
+              <img src="../../assets/images/projects/n8n-automation/n8n-owner-payouts-errored.webp" width="1564" height="690" loading="lazy"
+                   alt="n8n Owner Payouts for Errored workflow: schedule trigger, Notion queries, transaction checks, new idempotency key, send payment, wait, check response and update Notion">
+            </button>
+            <div class="workflow__body">
+              <span class="workflow__num">06</span>
+              <h3>Owner Payouts for Errored</h3>
+              <p class="workflow__trigger">Trigger: schedule</p>
+              <p>The recovery workflow for payouts that failed. Before retrying, it checks the bank's transactions so a payment that actually went through is never sent twice. Only truly failed payouts get a fresh idempotency key and are sent again; the response is checked, Notion is updated, the owner is notified and segregation is triggered.</p>
+              <ul class="chips"><li>Schedule</li><li>Banking API</li><li>Notion</li><li>Resend</li></ul>
+            </div>
+          </article>
+
+          <article class="workflow reveal" id="wf-quickbooks">
+            <button class="workflow__shot" type="button" data-lightbox data-caption="QuickBooks Sync">
+              <img src="../../assets/images/projects/n8n-automation/n8n-quickbooks-sync.webp" width="1564" height="690" loading="lazy"
+                   alt="n8n QuickBooks Sync workflow: scheduled token refresh, a loop over Notion pages, and branches that add owner payouts, cleaning, management and service fees to QuickBooks and update Notion">
+            </button>
+            <div class="workflow__body">
+              <span class="workflow__num">07</span>
+              <h3>QuickBooks Sync</h3>
+              <p class="workflow__trigger">Trigger: schedule + called by other workflows</p>
+              <p>Keeps the accounts up to date without manual data entry. For each completed payout it records the owner payout, management fee, cleaning fee and service fee in QuickBooks, creates journal entries and invoices where needed, and stores the QuickBooks IDs back in Notion. A scheduled branch keeps the QuickBooks OAuth connection alive.</p>
+              <ul class="chips"><li>QuickBooks API</li><li>OAuth refresh</li><li>Notion</li><li>Mailgun</li></ul>
+            </div>
+          </article>
+
+          <article class="workflow reveal" id="wf-monthly-pdf">
+            <button class="workflow__shot" type="button" data-lightbox data-caption="Monthly PDF Generator">
+              <img src="../../assets/images/projects/n8n-automation/n8n-monthly-pdf-generator.webp" width="1564" height="690" loading="lazy"
+                   alt="n8n Monthly PDF Generator workflow: schedule trigger, fetch completed reservations from Notion, loop per owner, generate HTML report, convert to PDF and send by email through the Resend API">
+            </button>
+            <div class="workflow__body">
+              <span class="workflow__num">08</span>
+              <h3>Monthly PDF Generator</h3>
+              <p class="workflow__trigger">Trigger: monthly schedule</p>
+              <p>At the start of every month it fetches last month's completed reservations from Notion, groups them per owner and builds an HTML statement with bookings, deductions and payouts. The HTML is converted to a PDF, attached to an email and sent to each owner through the Resend API.</p>
+              <ul class="chips"><li>Schedule</li><li>Notion</li><li>HTML to PDF</li><li>Resend</li></ul>
+            </div>
+          </article>
+
+          <article class="workflow reveal" id="wf-pdf-report">
+            <button class="workflow__shot" type="button" data-lightbox data-caption="PDF Report Generator">
+              <img src="../../assets/images/projects/n8n-automation/n8n-pdf-report-generator.webp" width="1564" height="690" loading="lazy"
+                   alt="n8n PDF Report Generator workflow with a monthly report trigger and a manual trigger, report generation, HTML to PDF conversion and email delivery">
+            </button>
+            <div class="workflow__body">
+              <span class="workflow__num">09</span>
+              <h3>PDF Report Generator</h3>
+              <p class="workflow__trigger">Trigger: monthly schedule + manual</p>
+              <p>An extended reporting workflow with two entry points: the automatic monthly run and a manual trigger for re-sending or one-off reports. It builds the monthly owner report, converts it to PDF, emails it and posts the related payout data onward, with Mailgun alerts if a report cannot be generated.</p>
+              <ul class="chips"><li>Cron</li><li>JavaScript</li><li>HTML to PDF</li><li>Email</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="section section--tight" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="card reveal">
+          <p class="eyebrow-num">03</p>
+          <h2 class="display display--on-light" id="results-title">
+            <span class="display__script">The</span>
+            <span class="display__main">Results</span>
+          </h2>
+          <p class="results-intro" style="margin-top:20px">Owner payouts, fee transfers, bookkeeping and monthly statements now run on their own. The team only steps in when an alert asks them to.</p>
+
+          <dl class="stats">
+            <div class="stat"><dt>Connected production workflows</dt><dd>9</dd></div>
+            <div class="stat"><dt>Duplicate payouts, by design</dt><dd>0</dd></div>
+            <div class="stat"><dt>Accounts paid per booking: owner, management, cleaning, service</dt><dd>4</dd></div>
+            <div class="stat"><dt>Owner statements, generated and emailed</dt><dd>Monthly</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech stack -->
+    <section class="section section--tight" id="tech-stack" aria-labelledby="stack-title">
+      <div class="container">
+        <div class="card reveal">
+          <div class="section-head">
+            <h2 class="display display--on-light" id="stack-title">
+              <span class="display__script">Technology</span>
+              <span class="display__main">Stack</span>
+            </h2>
+            <p>n8n orchestrates everything; Notion holds the data, and each external service is called through its API.</p>
+          </div>
+          <div class="stack stack--three">
+            <div class="stack__col">
+              <h3>Automation</h3>
+              <ul class="chips">
+                <li>n8n</li>
+                <li>JavaScript (Code nodes)</li>
+                <li>Webhooks</li>
+                <li>Schedules &amp; sub-workflows</li>
+                <li>SQL event log</li>
+              </ul>
+            </div>
+            <div class="stack__col">
+              <h3>Data &amp; finance</h3>
+              <ul class="chips">
+                <li>Notion databases</li>
+                <li>Hostex</li>
+                <li>Business banking API</li>
+                <li>QuickBooks Online</li>
+              </ul>
+            </div>
+            <div class="stack__col">
+              <h3>Messaging &amp; documents</h3>
+              <ul class="chips">
+                <li>Mailgun alerts</li>
+                <li>Resend email API</li>
+                <li>HTML to PDF</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta reveal">
+          <h2 class="display">
+            <span class="display__script">Let's Connect</span>
+            <span class="display__main">Automate Yours</span>
+          </h2>
+          <p>Still moving money, data or reports between tools by hand? Let's talk about which of your processes n8n could run for you.</p>
+          <div class="cta__actions">
+            <a class="btn btn--light" href="../../contact.html">Get in touch</a>
+            <a class="btn btn--ghost" href="../make-real-estate-automation/">Next: Make.com Automation →</a>
+            <a class="btn btn--ghost" href="../maitr-iso-workforce-management-app/">← Previous: MAÎTR-ISO</a>
+            <a class="btn btn--ghost" href="../">Back to Projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a class="site-footer__logo" href="../../index.html">Abeeha.</a>
+      <p>Building powerful web experiences and intelligent AI-driven solutions.</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../services.html">Services</a></li>
+          <li><a href="../../about.html">About me</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__bottom">
+        <span>© 2026 Abeeha Aamir. All rights reserved.</span>
+        <a href="../">All projects</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top">↑</button>
+
+  <dialog class="lightbox" aria-label="Screenshot preview">
+    <button class="lightbox__close" type="button" aria-label="Close preview">×</button>
+    <img src="" alt="">
+    <p></p>
+  </dialog>
+
+  <script src="../../assets/projects.js"></script>
+</body>
+</html>

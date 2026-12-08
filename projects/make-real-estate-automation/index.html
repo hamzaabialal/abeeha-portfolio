@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make.com Real Estate Automation Case Study | Abeeha Aamir</title>
+  <meta name="description" content="Case study: Make.com scenarios that turn real estate deal, deal-rescue and comps submissions into Airtable records, Drive folders, Sheets, Slack alerts and GoHighLevel updates, plus a multi-step AI research pipeline.">
+  <meta name="author" content="Abeeha Aamir">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Make.com Real Estate Automation Case Study">
+  <meta property="og:description" content="How Make.com scenarios replaced manual data entry for a real estate team: instant deal intake, comps requests handled end to end and an AI research pipeline.">
+  <meta property="og:image" content="../../assets/images/projects/make-automation/make-comps-submission-handler.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Mr+Dafoe&family=Poppins:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../assets/projects.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="site-nav">
+    <div class="site-nav__bar">
+      <a class="site-nav__logo" href="../../index.html" aria-label="Abeeha Aamir — home">Abeeha.</a>
+      <nav aria-label="Main">
+        <ul class="site-nav__links">
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../services.html">Services</a></li>
+          <li><a href="../../about.html">About me</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--light" href="../../contact.html">Let's talk</a>
+      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>
+      </button>
+    </div>
+    <div class="site-nav__menu" id="mobile-menu">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../services.html">Services</a></li>
+        <li><a href="../../about.html">About me</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="../">All projects</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <a class="back-link" href="../">← Back to Projects</a>
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../">Projects</a></li>
+            <li aria-current="page">Make.com Automation</li>
+          </ol>
+        </nav>
+
+        <h1 class="display">
+          <span class="display__script">Case Study</span>
+          <span class="display__main">Make.com</span>
+          <span class="hero__subtitle">Real Estate Deal Pipelines &amp; AI Research Scenarios</span>
+        </h1>
+
+        <p class="hero__lead">
+          Make.com scenarios that run a real estate team's back office: deals, deal-rescue
+          requests and comps requests flow straight from a form or Airtable into the right
+          records, folders, spreadsheets, Slack channels and CRM contacts — and a multi-step AI
+          scenario researches and publishes content on its own.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--light" href="#workflows">View the scenarios</a>
+          <a class="btn btn--ghost" href="#pipeline">How they work</a>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Industry</dt><dd>Real estate</dd></div>
+          <div><dt>Platform</dt><dd>Make.com</dd></div>
+          <div><dt>Scope</dt><dd>4 production scenarios</dd></div>
+          <div><dt>Triggers</dt><dd>Instant webhooks &amp; 15-minute schedules</dd></div>
+          <div><dt>Services</dt><dd>Workflow automation, API &amp; AI integration</dd></div>
+        </dl>
+
+        <figure class="hero__shot reveal">
+          <img src="../../assets/images/projects/make-automation/make-comps-submission-handler.webp"
+               width="1208" height="693"
+               alt="Make.com Comps Submission Handler 2.0 scenario: Airtable trigger, routers, Google Drive folders, Google Sheets from a template, Slack messages, email and GoHighLevel contact updates"
+               fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="section section--tight" aria-label="Project story">
+      <div class="container">
+        <article class="story reveal" id="challenge">
+          <div>
+            <p class="eyebrow-num">01</p>
+            <h2>The Challenge</h2>
+          </div>
+          <div class="story__body">
+            <p>The team received deals, deal-rescue requests and comps (comparable property) requests from several forms every day. Each one had to be copied into Airtable, linked to the right contact and property, given a Drive folder and spreadsheet, announced to the team and updated in the CRM.</p>
+            <p>That was hours of copy-and-paste a week, and a missed step meant a deal or a comps request quietly waited with nobody working on it.</p>
+          </div>
+        </article>
+
+        <article class="story reveal" id="solution">
+          <div>
+            <p class="eyebrow-num">02</p>
+            <h2>What We Built</h2>
+          </div>
+          <div class="story__body">
+            <p>Focused Make.com scenarios, one per type of submission, with Airtable as the shared database and routers that send each record down the right path.</p>
+            <h3>Key features</h3>
+            <ul class="features">
+              <li>Instant webhook intake — a submitted form becomes linked Airtable records within seconds</li>
+              <li>Look-up first, then create or update, so contacts and properties are never duplicated</li>
+              <li>Routers with filters for new vs existing records and for request priority</li>
+              <li>Auto-created Google Drive folders and Google Sheets from a ready-made template</li>
+              <li>Slack and email notifications, with links written back to Airtable and GoHighLevel</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pattern -->
+    <section class="section section--tight" id="pipeline" aria-labelledby="pipeline-title">
+      <div class="container">
+        <div class="card reveal">
+          <div class="section-head">
+            <h2 class="display display--on-light" id="pipeline-title">
+              <span class="display__script">How They</span>
+              <span class="display__main">Work</span>
+            </h2>
+            <p>Every scenario follows the same reliable pattern, which keeps them easy to read, test and extend.</p>
+          </div>
+          <ol class="pipeline pipeline--four">
+            <li><span class="pipeline__num">1</span><strong>Trigger</strong>A webhook fires the moment a form is sent, or Airtable is checked every 15 minutes.</li>
+            <li><span class="pipeline__num">2</span><strong>Parse &amp; look up</strong>The data is parsed and matched against existing Airtable records.</li>
+            <li><span class="pipeline__num">3</span><strong>Route</strong>Routers and filters pick the path: new or existing, priority, type of request.</li>
+            <li><span class="pipeline__num">4</span><strong>Act &amp; notify</strong>Records, folders and sheets are created; Slack, email and the CRM are updated.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scenarios -->
+    <section class="section" id="workflows" aria-labelledby="workflows-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="display" id="workflows-title">
+            <span class="display__script">The</span>
+            <span class="display__main">Scenarios</span>
+          </h2>
+          <p>Screenshots of each scenario from the Make.com editor. Select a screenshot to enlarge it.</p>
+        </div>
+
+        <div class="workflows workflows--light">
+          <article class="workflow reveal" id="sc-creating-deals">
+            <button class="workflow__shot" type="button" data-lightbox data-caption="Creating Deals">
+              <img src="../../assets/images/projects/make-automation/make-creating-deals.webp" width="1208" height="693" loading="lazy"
+                   alt="Make.com Creating Deals scenario: custom webhook, parse JSON, Airtable search, router and two branches of Airtable create and update record modules">
+            </button>
+            <div class="workflow__body">
+              <span class="workflow__num">01</span>
+              <h3>Creating Deals</h3>
+              <p class="workflow__trigger">Trigger: instant webhook</p>
+              <p>Turns a submitted deal into a complete set of linked records. The webhook payload is parsed as JSON and Airtable is searched for the matching contact. A router then takes one of two paths: for a new contact it creates the contact, the deal and the property and links them; for an existing contact it creates the deal records and updates the existing contact so everything stays connected.</p>
+              <ul class="chips"><li>Webhook</li><li>JSON</li><li>Airtable</li><li>Router</li></ul>
+            </div>
+          </article>
+
+          <article class="workflow reveal" id="sc-deal-rescue">
+            <button class="workflow__shot" type="button" data-lightbox data-caption="Deal Rescue Submission Handler">
+              <img src="../../assets/images/projects/make-automation/make-deal-rescue-submission-handler.webp" width="1208" height="693" loading="lazy"
+                   alt="Make.com Deal Rescue Submission Handler scenario: custom webhook, Airtable search, router with two filtered routes that create Airtable records">
+            </button>
+            <div class="workflow__body">
+              <span class="workflow__num">02</span>
+              <h3>Deal Rescue Submission Handler</h3>
+              <p class="workflow__trigger">Trigger: instant webhook</p>
+              <p>Handles "deal rescue" requests — deals at risk of falling through that need the team's help. The scenario finds the submitter in Airtable, then a filtered router either creates the contact and the rescue request together, or, for a known contact, creates the rescue request with its related property and deal records — so each request lands in the team's queue straight away.</p>
+              <ul class="chips"><li>Webhook</li><li>Airtable</li><li>Router</li><li>Filters</li></ul>
+            </div>
+          </article>
+
+          <article class="workflow reveal" id="sc-comps">
+            <button class="workflow__shot" type="button" data-lightbox data-caption="Comps Submission Handler 2.0">
+              <img src="../../assets/images/projects/make-automation/make-comps-submission-handler.webp" width="1208" height="693" loading="lazy"
+                   alt="Make.com Comps Submission Handler 2.0 scenario: Airtable watch records, routers with priority checks, Google Drive folders, Google Sheets from a template, Slack, email, Airtable updates and GoHighLevel contact search and update">
+            </button>
+            <div class="workflow__body">
+              <span class="workflow__num">03</span>
+              <h3>Comps Submission Handler 2.0</h3>
+              <p class="workflow__trigger">Trigger: Airtable, every 15 minutes</p>
+              <p>Runs every comps request from start to finish. New requests are picked up from Airtable and routed by priority. For each one the scenario creates a Google Drive folder and a comps spreadsheet from a template, posts the details to Slack (or emails the right person), writes the folder and sheet links back to Airtable, and finds and updates the contact in GoHighLevel so the CRM shows the request's status.</p>
+              <ul class="chips"><li>Airtable</li><li>Google Drive</li><li>Google Sheets</li><li>Slack</li><li>Email</li><li>GoHighLevel</li></ul>
+            </div>
+          </article>
+
+          <article class="workflow reveal" id="sc-investigation">
+            <button class="workflow__shot" type="button" data-lightbox data-caption="Scenario B — Investigation (AI research pipeline)">
+              <img src="../../assets/images/projects/make-automation/make-ai-investigation-scenario.webp" width="1524" height="921" loading="lazy"
+                   alt="Make.com Scenario B Investigation: a long chain of OpenAI, code, JSON, router, HTTP, sleep, WordPress and Airtable modules">
+            </button>
+            <div class="workflow__body">
+              <span class="workflow__num">04</span>
+              <h3>Scenario B — AI Investigation Pipeline</h3>
+              <p class="workflow__trigger">Trigger: instant, as data arrives</p>
+              <p>The largest scenario: a multi-stage AI research pipeline. OpenAI (ChatGPT) prompts are chained with custom code and JSON parsing, so each step builds on the last. HTTP modules call external APIs, sleep modules respect their rate limits and error handlers retry failed calls. Routers decide what happens to each result: finished content is published to WordPress and every outcome is logged to Airtable.</p>
+              <ul class="chips"><li>OpenAI</li><li>Code</li><li>HTTP</li><li>WordPress</li><li>Airtable</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="section section--tight" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="card reveal">
+          <p class="eyebrow-num">03</p>
+          <h2 class="display display--on-light" id="results-title">
+            <span class="display__script">The</span>
+            <span class="display__main">Results</span>
+          </h2>
+          <p class="results-intro" style="margin-top:20px">Submissions now go from form to Airtable, Drive, Slack and the CRM without anyone copying data, and the AI pipeline researches and publishes on its own.</p>
+
+          <dl class="stats">
+            <div class="stat"><dt>Production Make.com scenarios</dt><dd>4</dd></div>
+            <div class="stat"><dt>Apps connected: Airtable, Drive, Sheets, Slack, GoHighLevel, OpenAI, WordPress</dt><dd>7+</dd></div>
+            <div class="stat"><dt>Deal intake: runs as soon as a form is sent</dt><dd>Instant</dd></div>
+            <div class="stat"><dt>Comps requests checked, around the clock</dt><dd>15 min</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech stack -->
+    <section class="section section--tight" id="tech-stack" aria-labelledby="stack-title">
+      <div class="container">
+        <div class="card reveal">
+          <div class="section-head">
+            <h2 class="display display--on-light" id="stack-title">
+              <span class="display__script">Technology</span>
+              <span class="display__main">Stack</span>
+            </h2>
+            <p>Make.com orchestrates every step; Airtable holds the data, and each app is connected through Make's modules or its API.</p>
+          </div>
+          <div class="stack stack--three">
+            <div class="stack__col">
+              <h3>Automation</h3>
+              <ul class="chips">
+                <li>Make.com</li>
+                <li>Webhooks</li>
+                <li>Routers &amp; filters</li>
+                <li>JSON &amp; code modules</li>
+                <li>Error handlers</li>
+              </ul>
+            </div>
+            <div class="stack__col">
+              <h3>Data &amp; CRM</h3>
+              <ul class="chips">
+                <li>Airtable</li>
+                <li>GoHighLevel</li>
+                <li>Google Drive</li>
+                <li>Google Sheets</li>
+              </ul>
+            </div>
+            <div class="stack__col">
+              <h3>AI, content &amp; messaging</h3>
+              <ul class="chips">
+                <li>OpenAI (ChatGPT)</li>
+                <li>HTTP / REST APIs</li>
+                <li>WordPress</li>
+                <li>Slack</li>
+                <li>Email</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta reveal">
+          <h2 class="display">
+            <span class="display__script">Let's Connect</span>
+            <span class="display__main">Automate Yours</span>
+          </h2>
+          <p>Have forms, spreadsheets and a CRM that should talk to each other? Let's map out the scenarios that would save your team the most time.</p>
+          <div class="cta__actions">
+            <a class="btn btn--light" href="../../contact.html">Get in touch</a>
+            <a class="btn btn--ghost" href="../zapier-lead-outreach-automation/">Next: Zapier Automation →</a>
+            <a class="btn btn--ghost" href="../n8n-payout-accounting-automation/">← Previous: n8n Automation</a>
+            <a class="btn btn--ghost" href="../">Back to Projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a class="site-footer__logo" href="../../index.html">Abeeha.</a>
+      <p>Building powerful web experiences and intelligent AI-driven solutions.</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../services.html">Services</a></li>
+          <li><a href="../../about.html">About me</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__bottom">
+        <span>© 2026 Abeeha Aamir. All rights reserved.</span>
+        <a href="../">All projects</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top">↑</button>
+
+  <dialog class="lightbox" aria-label="Screenshot preview">
+    <button class="lightbox__close" type="button" aria-label="Close preview">×</button>
+    <img src="" alt="">
+    <p></p>
+  </dialog>
+
+  <script src="../../assets/projects.js"></script>
+</body>
+</html>

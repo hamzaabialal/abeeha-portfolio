@@ -235,6 +235,67 @@ a { color: inherit; }
 .gallery--16x10 .shot__btn img { aspect-ratio: 16 / 10; object-position: center; }
 .next-project { display: inline-flex; }
 
+/* ---------- n8n workflows (Project 04) ---------- */
+/* Dark editor screenshots: frame them in deep ash instead of white. */
+.hero__shot--dark { background: var(--ash-800); }
+.hero__shot--dark img { aspect-ratio: 1564 / 690; object-fit: cover; }
+
+.pipeline {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; counter-reset: none;
+}
+.pipeline li {
+  position: relative; background: var(--white); border-radius: var(--radius-md);
+  padding: 20px 18px; font-size: 13.5px; color: var(--ash-500); line-height: 1.5;
+}
+.pipeline li strong { display: block; color: var(--ash-900); font-size: 15px; font-weight: 600; margin: 8px 0 4px; }
+.pipeline__num { font-family: var(--font-display); font-size: 26px; line-height: 1; color: var(--ash-600); }
+.pipeline li + li::before {        /* arrow between steps */
+  content: "→"; position: absolute; left: -12px; top: 50%; width: 12px; margin-top: -11px;
+  text-align: center; color: var(--ash-600); font-size: 14px; line-height: 22px;
+}
+.pipeline__note { margin: 20px 0 0; color: var(--ash-500); font-size: 14px; max-width: 760px; }
+.pipeline__note strong { color: var(--ash-900); font-weight: 600; }
+
+.workflows { display: grid; gap: 20px; }
+.workflow {
+  display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(20px, 3vw, 36px); align-items: center;
+  background: var(--ash-100); color: var(--ash-900);
+  border-radius: var(--radius-lg); padding: clamp(14px, 2vw, 20px);
+}
+.workflow:nth-child(even) { grid-template-columns: 1fr 1.55fr; }
+.workflow:nth-child(even) .workflow__shot,
+.workflow:nth-child(even) .workflow__shots { order: 2; }
+.workflow__shots { display: grid; gap: 12px; }
+.workflow__shot {
+  display: block; width: 100%; padding: 6px; border: 0; cursor: zoom-in;
+  background: var(--ash-800); border-radius: var(--radius-md);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.workflow__shot:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(38, 43, 40, 0.25); }
+.workflow__shot img { width: 100%; height: auto; aspect-ratio: 1564 / 690; object-fit: cover; border-radius: 9px; }
+.workflow__body { padding: 8px 8px 8px 0; }
+.workflow:nth-child(even) .workflow__body { padding: 8px 0 8px 8px; }
+.workflow__num { font-family: var(--font-display); font-size: 22px; color: var(--ash-600); }
+.workflow h3 { margin: 4px 0 4px; font-size: 19px; font-weight: 600; line-height: 1.3; }
+.workflow__trigger {
+  display: inline-block; margin: 4px 0 12px !important; padding: 3px 10px; border-radius: 999px;
+  background: rgba(94, 107, 99, 0.12); color: var(--ash-600) !important;
+  font-size: 12px !important; font-weight: 500; letter-spacing: 0.02em;
+}
+.workflow p { margin: 0 0 16px; font-size: 14px; color: var(--ash-500); }
+.workflow .chips li { background: var(--white); font-size: 12px; padding: 5px 12px; }
+/* Light editor screenshots (Make.com): white frame, keep each image's own shape */
+.pipeline--four { grid-template-columns: repeat(4, 1fr); }
+.workflows--light .workflow__shot { background: var(--white); }
+/* Full-width variant: screenshots in a row on top, text underneath */
+.workflow.workflow--stacked { grid-template-columns: 1fr; align-items: start; }
+.workflow--stacked .workflow__shots, .workflow--stacked .workflow__shot { order: 0 !important; }
+.workflow--stacked .workflow__body { padding: 4px 8px 8px !important; max-width: 900px; }
+.workflow__shots--row { grid-template-columns: 1fr 1fr; align-items: center; }
+.workflow p strong { color: var(--ash-900); font-weight: 600; }
+.workflows--light .workflow__shot img { aspect-ratio: auto; object-fit: contain; background: #f8f8f8; }
+
 /* ---------- Results ---------- */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0; }
 .stat { background: var(--white); border-radius: var(--radius-md); padding: 22px; }
@@ -342,7 +403,7 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .btn, .shot__btn, .project-card { transition: none; }
+  .btn, .shot__btn, .workflow__shot, .project-card { transition: none; }
 }
 
 /* ---------- Responsive (template breakpoints: 1200 / 810) ---------- */
@@ -352,6 +413,12 @@ a { color: inherit; }
   .projects-grid { grid-template-columns: repeat(2, 1fr); }
   .roles { grid-template-columns: 1fr; }
   .roles--four, .feature-groups--three, .stack--three { grid-template-columns: repeat(2, 1fr); }
+  .pipeline, .pipeline--four { grid-template-columns: repeat(2, 1fr); }
+  .pipeline li + li::before { display: none; }
+  .workflow, .workflow:nth-child(even) { grid-template-columns: 1fr; }
+  .workflow:nth-child(even) .workflow__shot,
+  .workflow:nth-child(even) .workflow__shots { order: 0; }
+  .workflow__body, .workflow:nth-child(even) .workflow__body { padding: 4px 8px 8px; }
 }
 @media (max-width: 809.98px) {
   body { font-size: 14px; }
@@ -364,6 +431,7 @@ a { color: inherit; }
   .section-head { gap: 16px; }
   .gallery, .features--two, .projects-grid, .benefits, .feature-groups, .stack--four,
   .roles--four, .feature-groups--three, .stack--three { grid-template-columns: 1fr; }
+  .pipeline, .pipeline--four, .workflow__shots--row { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stat { padding: 18px 16px; }
   .stat dd { font-size: 34px; white-space: nowrap; }
@@ -372,3 +440,6 @@ a { color: inherit; }
   .site-footer__bottom { flex-direction: column; }
   .to-top { right: 16px; bottom: 16px; width: 46px; height: 46px; }
 }
+
+/* Project 04 card: dark n8n editor screenshot */
+.project-card__media--dark { background: var(--ash-800); }

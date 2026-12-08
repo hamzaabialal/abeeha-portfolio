@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zapier Lead Outreach &amp; CRM Automation Case Study | Abeeha Aamir</title>
+  <meta name="description" content="Case study: multi-path Zapier automations that read new leads from Google Sheets, write personalised Gmail drafts with AI by Zapier, create Zoho CRM records and archive the sheet automatically.">
+  <meta name="author" content="Abeeha Aamir">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Zapier Lead Outreach &amp; CRM Automation Case Study">
+  <meta property="og:description" content="Two large Zapier zaps (38 and 42 steps) that route every lead by status, draft the right email, log it in Zoho CRM and keep the lead sheets clean.">
+  <meta property="og:image" content="../../assets/images/projects/zapier-automation/zapier-lead-outreach-router.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Mr+Dafoe&family=Poppins:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../assets/projects.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="site-nav">
+    <div class="site-nav__bar">
+      <a class="site-nav__logo" href="../../index.html" aria-label="Abeeha Aamir — home">Abeeha.</a>
+      <nav aria-label="Main">
+        <ul class="site-nav__links">
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../services.html">Services</a></li>
+          <li><a href="../../about.html">About me</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--light" href="../../contact.html">Let's talk</a>
+      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>
+      </button>
+    </div>
+    <div class="site-nav__menu" id="mobile-menu">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../services.html">Services</a></li>
+        <li><a href="../../about.html">About me</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="../">All projects</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <a class="back-link" href="../">← Back to Projects</a>
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../">Projects</a></li>
+            <li aria-current="page">Zapier Automation</li>
+          </ol>
+        </nav>
+
+        <h1 class="display">
+          <span class="display__script">Case Study</span>
+          <span class="display__main">Zapier</span>
+          <span class="hero__subtitle">Lead Outreach &amp; CRM Routing Automations</span>
+        </h1>
+
+        <p class="hero__lead">
+          Two large, multi-path Zapier zaps that work through a lead spreadsheet on their own:
+          every new or updated row is routed by its status, a personalised Gmail draft is written
+          with AI by Zapier, the lead is created in Zoho CRM and the spreadsheet is archived and
+          cleaned — so the team only reviews and sends.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--light" href="#workflows">View the zaps</a>
+          <a class="btn btn--ghost" href="#pipeline">How they work</a>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Platform</dt><dd>Zapier</dd></div>
+          <div><dt>Scope</dt><dd>2 multi-path zaps, 80 steps</dd></div>
+          <div><dt>Trigger</dt><dd>New or updated Google Sheets row</dd></div>
+          <div><dt>CRM</dt><dd>Zoho CRM</dd></div>
+          <div><dt>Services</dt><dd>Workflow automation &amp; AI integration</dd></div>
+        </dl>
+
+        <figure class="hero__shot reveal">
+          <img src="../../assets/images/projects/zapier-automation/zapier-lead-outreach-router-full.webp"
+               width="1536" height="1035"
+               alt="Zapier Lead Outreach Router zap: Google Sheets trigger, Paths for No Email, EOI and Early days, Gmail drafts, AI by Zapier, Zoho CRM entries and Google Sheets archive steps"
+               fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="section section--tight" aria-label="Project story">
+      <div class="container">
+        <article class="story reveal" id="challenge">
+          <div>
+            <p class="eyebrow-num">01</p>
+            <h2>The Challenge</h2>
+          </div>
+          <div class="story__body">
+            <p>New leads landed in a Google Sheet every day, each with a different status and different contact details. Someone had to read every row, decide what kind of email it needed, write it, add the lead to Zoho CRM and then move the row to the right archive sheet.</p>
+            <p>With dozens of rows a day, follow-ups were slow, emails were inconsistent and the "NEW leads" sheet was always full of rows that had already been handled.</p>
+          </div>
+        </article>
+
+        <article class="story reveal" id="solution">
+          <div>
+            <p class="eyebrow-num">02</p>
+            <h2>What We Built</h2>
+          </div>
+          <div class="story__body">
+            <p>Two zaps built on Zapier Paths, where every status and every combination of contact details has its own branch with its own email.</p>
+            <h3>Key features</h3>
+            <ul class="features">
+              <li>Triggered by any new or updated row in the lead spreadsheet</li>
+              <li>Paths and filters for each lead status and for which contacts and names are available</li>
+              <li>Personalised Gmail drafts — the team reviews before anything is sent</li>
+              <li>AI by Zapier reads the lead's notes and returns clean, structured data</li>
+              <li>Zoho CRM records created automatically, then the row is archived and cleared</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pattern -->
+    <section class="section section--tight" id="pipeline" aria-labelledby="pipeline-title">
+      <div class="container">
+        <div class="card reveal">
+          <div class="section-head">
+            <h2 class="display display--on-light" id="pipeline-title">
+              <span class="display__script">How They</span>
+              <span class="display__main">Work</span>
+            </h2>
+            <p>Every branch of both zaps follows the same steps, so a new status can be added by copying a path and changing its email.</p>
+          </div>
+          <ol class="pipeline">
+            <li><span class="pipeline__num">1</span><strong>Row changes</strong>A lead is added or updated in Google Sheets.</li>
+            <li><span class="pipeline__num">2</span><strong>Pick a path</strong>Paths check the status, the contacts and the notes.</li>
+            <li><span class="pipeline__num">3</span><strong>Draft the email</strong>Gmail creates the right draft for that path.</li>
+            <li><span class="pipeline__num">4</span><strong>Log in CRM</strong>AI by Zapier structures the data and Zoho CRM gets the record.</li>
+            <li><span class="pipeline__num">5</span><strong>Clean up</strong>The row moves to the OLD [Year] sheet and is cleared from NEW.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zaps -->
+    <section class="section" id="workflows" aria-labelledby="workflows-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="display" id="workflows-title">
+            <span class="display__script">The</span>
+            <span class="display__main">Zaps</span>
+          </h2>
+          <p>Screenshots of both zaps from the Zapier editor, each in two views. Select a screenshot to enlarge it.</p>
+        </div>
+
+        <div class="workflows workflows--light">
+          <article class="workflow workflow--stacked reveal" id="zap-lead-outreach">
+            <div class="workflow__shots workflow__shots--row">
+              <button class="workflow__shot" type="button" data-lightbox data-caption="Lead Outreach Router — full zap (38 steps)">
+                <img src="../../assets/images/projects/zapier-automation/zapier-lead-outreach-router-full.webp" width="1536" height="1035" loading="lazy"
+                     alt="Zapier Lead Outreach Router zap, full view: Google Sheets trigger and Paths for No Email, EOI and Early days over 8 months">
+              </button>
+              <button class="workflow__shot" type="button" data-lightbox data-caption="Lead Outreach Router — close-up of the paths">
+                <img src="../../assets/images/projects/zapier-automation/zapier-lead-outreach-router.webp" width="1097" height="1035" loading="lazy"
+                     alt="Zapier Lead Outreach Router zap, close-up: EOI path split into 1st contact, 2nd contact and both-names branches with Gmail, AI by Zapier, Zoho CRM and Google Sheets steps">
+              </button>
+            </div>
+            <div class="workflow__body">
+              <span class="workflow__num">01</span>
+              <h3>Lead Outreach Router</h3>
+              <p class="workflow__trigger">Trigger: new or updated Google Sheets row · 38 steps</p>
+              <p>Decides what to do with each new lead based on the email it should receive. Leads with <strong>no email</strong> are moved to the Cold Call sheet and removed from NEW Leads. <strong>EOI</strong> (expression of interest) leads are split again by which contact details exist — first contact only, second contact only, or both names — so the Gmail draft greets the right people. <strong>Early days (over 8 months)</strong> leads get their own nurture email. In every email path, AI by Zapier extracts clean data from the row, Zoho CRM gets a new record, and the row is copied to the OLD [Year] sheet, cleared and deleted from NEW.</p>
+              <ul class="chips"><li>Google Sheets</li><li>Paths</li><li>Gmail</li><li>AI by Zapier</li><li>Zoho CRM</li></ul>
+            </div>
+          </article>
+
+          <article class="workflow workflow--stacked reveal" id="zap-contact-status">
+            <div class="workflow__shots workflow__shots--row">
+              <button class="workflow__shot" type="button" data-lightbox data-caption="Contact Status Router — full zap (42 steps)">
+                <img src="../../assets/images/projects/zapier-automation/zapier-contact-status-router.webp" width="1431" height="546" loading="lazy"
+                     alt="Zapier Contact Status Router zap: Google Sheets trigger split into Direct to Contact and Email and To Contact but Admin email, each with ten status paths">
+              </button>
+              <button class="workflow__shot" type="button" data-lightbox data-caption="Contact Status Router — second view">
+                <img src="../../assets/images/projects/zapier-automation/zapier-contact-status-router-alt.webp" width="1515" height="858" loading="lazy"
+                     alt="Zapier Contact Status Router zap, second view: status paths Already Completed, Ready to Award, Interested, NPY, Follow Up Date and Future Work, each with a Gmail draft and a Zoho CRM entry">
+              </button>
+            </div>
+            <div class="workflow__body">
+              <span class="workflow__num">02</span>
+              <h3>Contact Status Router</h3>
+              <p class="workflow__trigger">Trigger: new or updated Google Sheets row · 42 steps</p>
+              <p>Sends a status-specific follow-up for every contact. The zap first splits leads into <strong>Direct to Contact &amp; Email</strong> and <strong>To Contact but Admin email</strong>, filters for rows that have notes, and then branches by status — <strong>Already Completed</strong> or <strong>Future Work</strong>, <strong>Ready to Award</strong>, <strong>Interested</strong>, <strong>NPY</strong> and <strong>Follow Up Date</strong>. Each of the ten paths creates its own Gmail draft with the right wording and logs the contact in Zoho CRM, so every lead gets the correct next step without anyone sorting the sheet by hand.</p>
+              <ul class="chips"><li>Google Sheets</li><li>Paths</li><li>Filter</li><li>Gmail</li><li>Zoho CRM</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="section section--tight" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="card reveal">
+          <p class="eyebrow-num">03</p>
+          <h2 class="display display--on-light" id="results-title">
+            <span class="display__script">The</span>
+            <span class="display__main">Results</span>
+          </h2>
+          <p class="results-intro" style="margin-top:20px">Every lead now gets the right email draft and a Zoho CRM record as soon as its row changes, and the lead sheet cleans itself up.</p>
+
+          <dl class="stats">
+            <div class="stat"><dt>Steps across the two zaps</dt><dd>80</dd></div>
+            <div class="stat"><dt>Different lead paths, each with its own email</dt><dd>15+</dd></div>
+            <div class="stat"><dt>Manual copy-paste into Zoho CRM</dt><dd>0</dd></div>
+            <div class="stat"><dt>Drafts reviewed before sending</dt><dd>100%</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech stack -->
+    <section class="section section--tight" id="tech-stack" aria-labelledby="stack-title">
+      <div class="container">
+        <div class="card reveal">
+          <div class="section-head">
+            <h2 class="display display--on-light" id="stack-title">
+              <span class="display__script">Technology</span>
+              <span class="display__main">Stack</span>
+            </h2>
+            <p>Zapier runs the logic; Google Sheets is the lead list and archive, Gmail holds the drafts and Zoho CRM is the system of record.</p>
+          </div>
+          <div class="stack stack--three">
+            <div class="stack__col">
+              <h3>Automation</h3>
+              <ul class="chips">
+                <li>Zapier</li>
+                <li>Paths</li>
+                <li>Filters</li>
+              </ul>
+            </div>
+            <div class="stack__col">
+              <h3>Data &amp; CRM</h3>
+              <ul class="chips">
+                <li>Google Sheets</li>
+                <li>Zoho CRM</li>
+              </ul>
+            </div>
+            <div class="stack__col">
+              <h3>AI &amp; email</h3>
+              <ul class="chips">
+                <li>AI by Zapier</li>
+                <li>Gmail</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta reveal">
+          <h2 class="display">
+            <span class="display__script">Let's Connect</span>
+            <span class="display__main">Automate Yours</span>
+          </h2>
+          <p>Is your team still sorting a lead spreadsheet by hand? Let's design the zaps that route, draft and log every lead for you.</p>
+          <div class="cta__actions">
+            <a class="btn btn--light" href="../../contact.html">Get in touch</a>
+            <a class="btn btn--ghost" href="../make-real-estate-automation/">← Previous: Make.com Automation</a>
+            <a class="btn btn--ghost" href="../">Back to Projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a class="site-footer__logo" href="../../index.html">Abeeha.</a>
+      <p>Building powerful web experiences and intelligent AI-driven solutions.</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../services.html">Services</a></li>
+          <li><a href="../../about.html">About me</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__bottom">
+        <span>© 2026 Abeeha Aamir. All rights reserved.</span>
+        <a href="../">All projects</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top">↑</button>
+
+  <dialog class="lightbox" aria-label="Screenshot preview">
+    <button class="lightbox__close" type="button" aria-label="Close preview">×</button>
+    <img src="" alt="">
+    <p></p>
+  </dialog>
+
+  <script src="../../assets/projects.js"></script>
+</body>
+</html>

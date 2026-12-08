@@ -270,3 +270,63 @@
 .framer-1q4fmzq:hover {
   transform: translateY(-4px);
 }
+
+/* ---- Homepage · Project 04 (n8n Automation): a copy of the Project 03 row ---- */
+/* Added by portfolio-runtime.js after Framer hydrates. Same layout as 03;
+   the n8n editor screenshots are dark and wide, so frame them in deep ash. */
+.pf-extra-project .framer-1ikcn1s,
+.pf-extra-project .framer-1n0t0zo {
+  aspect-ratio: 1564 / 690;
+  background: #2f3532;
+  padding: 6px;
+}
+.pf-extra-project .framer-1ikcn1s > div,
+.pf-extra-project .framer-1n0t0zo > div {
+  inset: 6px !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+.pf-extra-project .framer-1ikcn1s img,
+.pf-extra-project .framer-1n0t0zo img {
+  object-fit: cover !important;
+  object-position: left center !important;
+}
+.pf-extra-project .framer-16uzqtl,
+.pf-extra-project .framer-1kh2pnn,
+.pf-extra-project .framer-nerkb4 { cursor: pointer; }
+/* Fade up when scrolled into view, like the template's appear effect */
+.pf-extra-project .framer-nerkb4 {
+  opacity: 0;
+  transform: translateY(60px) scale(0.97);
+  transition: opacity 0.8s ease, transform 0.9s cubic-bezier(.2, .7, .2, 1);
+}
+.pf-extra-project.is-in .framer-nerkb4 { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pf-extra-project .framer-nerkb4 { opacity: 1; transform: none; transition: none; }
+}
+
+/* Project 05 (Make.com): light editor screenshots, so a white frame */
+#pf-project-05 .framer-1ikcn1s,
+#pf-project-05 .framer-1n0t0zo {
+  aspect-ratio: 1208 / 693;
+  background: #ffffff;
+}
+#pf-project-05 .framer-1ikcn1s img,
+#pf-project-05 .framer-1n0t0zo img {
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #f8f8f8;
+}
+
+/* Project 06 (Zapier): light editor screenshots, white frame */
+#pf-project-06 .framer-1ikcn1s,
+#pf-project-06 .framer-1n0t0zo {
+  aspect-ratio: 16 / 9;
+  background: #ffffff;
+}
+#pf-project-06 .framer-1ikcn1s img,
+#pf-project-06 .framer-1n0t0zo img {
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #f5f4f0;
+}

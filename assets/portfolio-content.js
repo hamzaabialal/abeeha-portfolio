@@ -278,6 +278,64 @@ window.PORTFOLIO_CONTENT = {
     { "within": ".framer-8mnrm6", "text": "View Project →" }
   ],
 
+  "extraProjects": [
+    {
+      "id": "pf-project-04",
+      "cloneOf": ".framer-yilt0s",
+      "number": "04",
+      "script": "Fourth",
+      "title": "n8n Automation – Payout & Accounting Workflows",
+      "description": "Nine connected n8n workflows that automate reservation intake, owner payouts, fee segregation, QuickBooks sync and monthly PDF statements for a short-term rental business.",
+      "images": [
+        {
+          "src": "assets/images/projects/n8n-automation/n8n-eligibility-scheduler-worker.webp",
+          "alt": "n8n Eligibility and Scheduler Worker workflow that picks reservations ready for payout and calls the owner payout workflow"
+        },
+        {
+          "src": "assets/images/projects/n8n-automation/n8n-monthly-pdf-generator.webp",
+          "alt": "n8n Monthly PDF Generator workflow that builds owner statements, converts them to PDF and emails them"
+        }
+      ]
+    },
+    {
+      "id": "pf-project-05",
+      "cloneOf": ".framer-yilt0s",
+      "after": "#pf-project-04",
+      "number": "05",
+      "script": "Fifth",
+      "title": "Make.com Automation – Real Estate Deal Pipelines & AI Research",
+      "description": "Make.com scenarios that turn deal, deal-rescue and comps submissions into Airtable records, Drive folders, Sheets, Slack alerts and CRM updates, plus a multi-step AI research pipeline.",
+      "images": [
+        {
+          "src": "assets/images/projects/make-automation/make-comps-submission-handler.webp",
+          "alt": "Make.com Comps Submission Handler scenario connecting Airtable, Google Drive, Google Sheets, Slack and GoHighLevel"
+        },
+        {
+          "src": "assets/images/projects/make-automation/make-creating-deals.webp",
+          "alt": "Make.com Creating Deals scenario: webhook, JSON parsing, Airtable search and a router that creates linked deal records"
+        }
+      ]
+    },
+    {
+      "id": "pf-project-06",
+      "cloneOf": ".framer-yilt0s",
+      "after": "#pf-project-05",
+      "number": "06",
+      "script": "Sixth",
+      "title": "Zapier Automation – Lead Outreach & CRM Routing",
+      "description": "Two multi-path Zapier zaps that route every lead in a Google Sheet by status, write a personalised Gmail draft with AI by Zapier, create the Zoho CRM record and archive the row.",
+      "images": [
+        {
+          "src": "assets/images/projects/zapier-automation/zapier-lead-outreach-router-full.webp",
+          "alt": "Zapier Lead Outreach Router zap with paths for No Email, EOI and Early days leads"
+        },
+        {
+          "src": "assets/images/projects/zapier-automation/zapier-contact-status-router.webp",
+          "alt": "Zapier Contact Status Router zap with ten status paths, each creating a Gmail draft and a Zoho CRM entry"
+        }
+      ]
+    }
+  ],
   "links": [
     { "selector": ".framer-15xwglg, .framer-1tecrea, .framer-lhpl2v, .framer-a6fu5g, .framer-18ibp5k, .framer-skw540", "href": "mailto:abeehaaamirr@gmail.com", "label": "Email Abeeha: abeehaaamirr@gmail.com" },
     { "selector": ".framer-12a88nl, .framer-z95ee4, .framer-1y0xpjo, .framer-1btkmgk, .framer-g6m2p6", "href": "tel:+923298891430", "label": "Call Abeeha: +92 329 8891430" },
@@ -285,6 +343,9 @@ window.PORTFOLIO_CONTENT = {
     { "selector": ".framer-n7kpba", "href": "https://www.linkedin.com/in/abeeha-aamir-/", "label": "LinkedIn profile (opens in a new tab)" },
     { "selector": ".framer-1vallcp", "href": "https://www.google.com/maps/search/?api=1&query=Bahawalpur%2C%20Pakistan", "label": "Open Bahawalpur, Pakistan in Google Maps (opens in a new tab)" },
 
+    { "selector": "#pf-project-04 .framer-nerkb4", "href": "projects/n8n-payout-accounting-automation/", "label": "View project: n8n Automation – Payout & Accounting Workflows" },
+    { "selector": "#pf-project-05 .framer-nerkb4", "href": "projects/make-real-estate-automation/", "label": "View project: Make.com Automation – Real Estate Deal Pipelines & AI Research" },
+    { "selector": "#pf-project-06 .framer-nerkb4", "href": "projects/zapier-lead-outreach-automation/", "label": "View project: Zapier Automation – Lead Outreach & CRM Routing" },
     { "selector": ".framer-q8xdzt", "href": "projects/" },
     { "selector": ".framer-2b863c", "href": "projects/hostyo-custom-crm-owner-portal/" },
     { "selector": ".framer-1q4fmzq", "href": "projects/hostyo-custom-crm-owner-portal/", "label": "View project: Hostyo – Custom CRM & Owner Portal" },

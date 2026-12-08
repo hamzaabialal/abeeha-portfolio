@@ -154,7 +154,10 @@
       }
     }
     if (links.length && el.matches) {
+      // Inside the cloned Project 04 card only its own link applies.
+      var inExtra = el.closest && el.closest(".pf-extra-project");
       for (var i = 0; i < links.length; i++) {
+        if (inExtra && links[i].selector.indexOf("#" + inExtra.id + " ") !== 0) continue;
         if (el.matches(links[i].selector)) {
           if (el.getAttribute("role") !== "link") el.setAttribute("role", "link");
           if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
@@ -230,7 +233,89 @@
 
   walk(document.documentElement);
 
+  // ---- Homepage · extra project cards (Projects 04, 05, …) ----------------
+  // The Framer template only has three project rows. Each extra project is a
+  // copy of the Project 03 row (same classes, so it inherits the exact styling
+  // and the overrides in portfolio-overrides.css) with its own text,
+  // screenshots and link. They are added after Framer has hydrated, in order,
+  // and put back if a Framer re-render ever removes them.
+  var EXTRA = C.extraProjects || [];
+  var extraReady = false;
+  function buildExtra(src, X) {
+    var el = src.cloneNode(true);
+    el.id = X.id;
+    el.classList.add("pf-extra-project");
+    el.classList.remove("is-in");
+    // Drop Framer's appear-animation start state (opacity 0 + offset); the
+    // card gets its own fade-in from portfolio-overrides.css instead.
+    el.querySelectorAll("[style*='opacity']").forEach(function (n) {
+      n.style.opacity = ""; n.style.transform = ""; n.style.willChange = "";
+    });
+    if (el.style) { el.style.opacity = ""; el.style.transform = ""; }
+    el.querySelectorAll("[role='link'],[tabindex],[aria-label]").forEach(function (n) {
+      n.removeAttribute("role"); n.removeAttribute("tabindex"); n.removeAttribute("aria-label");
+    });
+    var set = function (sel, text) { var p = el.querySelector(sel); if (p) p.textContent = text; };
+    set(".framer-1k4mpbm p", X.number);
+    set(".framer-12fp2ru p", X.script);
+    set(".framer-bh896d p", X.title);
+    set(".framer-qbs28w p", X.description);
+    var cols = [".framer-16uzqtl", ".framer-1kh2pnn"];
+    cols.forEach(function (c, i) {
+      var shot = X.images[i] || X.images[0];
+      el.querySelectorAll(c + " img").forEach(function (img) {
+        img.removeAttribute("srcset");
+        img.removeAttribute("sizes");
+        img.setAttribute("src", shot.src);
+        img.setAttribute("alt", shot.alt);
+        img.setAttribute("loading", "lazy");
+      });
+    });
+    return el;
+  }
+  function ensureExtra() {
+    if (!extraReady) return;
+    var src = document.querySelector(".framer-yilt0s:not(.pf-extra-project)");
+    if (!src || !src.parentNode) return;
+    var prev = src;
+    for (var k = 0; k < EXTRA.length; k++) {
+      var X = EXTRA[k];
+      var cur = document.getElementById(X.id);
+      if (!(cur && cur.previousElementSibling === prev)) {
+        if (cur) cur.parentNode.removeChild(cur);
+        cur = buildExtra(src, X);
+        prev.parentNode.insertBefore(cur, prev.nextSibling);
+        walk(cur);
+        observeIn(cur);
+      }
+      prev = cur;
+    }
+  }
+  function observeIn(el) {
+    if (!("IntersectionObserver" in window)) { el.classList.add("is-in"); return; }
+    var io = new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { el.classList.add("is-in"); io.disconnect(); }
+    }, { threshold: 0.1 });
+    io.observe(el);
+  }
+  function extraMissing() {
+    for (var k = 0; k < EXTRA.length; k++) if (!document.getElementById(EXTRA[k].id)) return true;
+    return false;
+  }
+  var extraTimer = null;
+  function queueExtra() {
+    if (extraTimer) return;
+    extraTimer = setTimeout(function () { extraTimer = null; ensureExtra(); }, 50);
+  }
+  if (EXTRA.length) {
+    // Wait for Framer's hydration, so React never sees a node it did not render.
+    var startExtra = function () { setTimeout(function () { extraReady = true; ensureExtra(); }, 400); };
+    if (document.readyState === "complete") startExtra();
+    else window.addEventListener("load", startExtra);
+  }
+
   new MutationObserver(function (records) {
+    if (extraReady && EXTRA.length && extraMissing()) queueExtra();
     for (var i = 0; i < records.length; i++) {
       var r = records[i];
       if (r.type === "childList") {
