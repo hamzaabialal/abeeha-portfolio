@@ -305,17 +305,74 @@
   var extraTimer = null;
   function queueExtra() {
     if (extraTimer) return;
-    extraTimer = setTimeout(function () { extraTimer = null; ensureExtra(); }, 50);
+    extraTimer = setTimeout(function () { extraTimer = null; ensureExtra(); ensureServices(); }, 50);
   }
-  if (EXTRA.length) {
-    // Wait for Framer's hydration, so React never sees a node it did not render.
-    var startExtra = function () { setTimeout(function () { extraReady = true; ensureExtra(); }, 400); };
-    if (document.readyState === "complete") startExtra();
-    else window.addEventListener("load", startExtra);
+  // Wait for Framer's hydration, so React never sees a node it did not render.
+  var startExtra = function () { setTimeout(function () { extraReady = true; ensureExtra(); ensureServices(); }, 400); };
+  if (document.readyState === "complete") startExtra();
+  else window.addEventListener("load", startExtra);
+
+  // ---- Services page · "What I Offer" cards ------------------------------
+  // Adds an icon to each of the six Framer service cards, turns "Learn more →"
+  // into "Learn more" + a round arrow (CSS), and appends a wide 07 card for AI
+  // automation. Styling lives in portfolio-overrides.css. Runs after Framer
+  // hydrates and again if a re-render drops the additions.
+  var SVC_ICONS = [
+    '<path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.5 5l-3 14"/>',
+    '<ellipse cx="12" cy="5.5" rx="7" ry="2.6"/><path d="M5 5.5v13c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-13M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/>',
+    '<rect x="2.5" y="3.5" width="19" height="16" rx="2.5"/><path d="M2.5 7.5h19"/><circle cx="12" cy="13.5" r="3.6"/><path d="M8.4 13.5h7.2M12 9.9c.9 1 1.3 2.2 1.3 3.6s-.4 2.6-1.3 3.6c-.9-1-1.3-2.2-1.3-3.6s.4-2.6 1.3-3.6z"/>',
+    '<circle cx="12" cy="12" r="6.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><text x="12" y="13.9" text-anchor="middle" font-size="5.2" font-weight="700" font-family="Poppins, Arial, sans-serif" fill="currentColor" stroke="none">API</text>',
+    '<rect x="2.5" y="3.5" width="19" height="13" rx="2.2"/><path d="M8 20.5h8M12 16.5v4"/>',
+    '<path d="M12 2.8 19.5 6v5.3c0 4.6-3.1 8.5-7.5 9.9-4.4-1.4-7.5-5.3-7.5-9.9V6z"/><path d="m8.6 12 2.3 2.3 4.5-4.6"/>'
+  ];
+  var ROBOT_SMALL = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6v7" stroke="#5e6b63" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="6" r="3.5" fill="#5e6b63"/><rect x="10" y="13" width="44" height="36" rx="14" fill="#5e6b63"/><rect x="16" y="20" width="32" height="22" rx="9" fill="#262b28"/><path d="M23 31c1.5-3 5-3 6.5 0M34.5 31c1.5-3 5-3 6.5 0" stroke="#b2beb5" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M28 36.5c2.5 2 5.5 2 8 0" stroke="#b2beb5" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="5" y="26" width="5" height="12" rx="2.5" fill="#3a423d"/><rect x="54" y="26" width="5" height="12" rx="2.5" fill="#3a423d"/><rect x="22" y="51" width="20" height="8" rx="4" fill="#3a423d"/></svg>';
+  var ROBOT_BIG = '<svg viewBox="0 0 160 150" aria-hidden="true"><g stroke="#5e6b63" stroke-width="4" stroke-linecap="round"><path d="M18 34 8 26M22 22 18 10M34 20l4-12"/></g><path d="M80 14v14" stroke="#5e6b63" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="12" r="6" fill="#5e6b63"/><rect x="42" y="26" width="76" height="62" rx="26" fill="#ffffff" stroke="#cfd6d1" stroke-width="3"/><rect x="52" y="38" width="56" height="38" rx="16" fill="#262b28"/><path d="M63 57c2.5-5 8.5-5 11 0M86 57c2.5-5 8.5-5 11 0" stroke="#e6eae7" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M73 66c4.5 3.5 9.5 3.5 14 0" stroke="#e6eae7" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="34" y="48" width="9" height="20" rx="4.5" fill="#5e6b63"/><rect x="117" y="48" width="9" height="20" rx="4.5" fill="#5e6b63"/><rect x="52" y="94" width="56" height="44" rx="18" fill="#ffffff" stroke="#cfd6d1" stroke-width="3"/><circle cx="80" cy="114" r="8" fill="#5e6b63"/><path d="M110 104c10-6 16-18 18-32" stroke="#cfd6d1" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="129" cy="66" r="8" fill="#ffffff" stroke="#cfd6d1" stroke-width="3"/><path d="M50 104c-8 6-12 14-13 22" stroke="#cfd6d1" stroke-width="10" fill="none" stroke-linecap="round"/></svg>';
+  var SVC_07 = {
+    title: "AI Automation Expert",
+    text: "Automating your business with smart AI solutions using tools like n8n, Make and Zapier. From workflows to AI agents — I help you save time and work smarter.",
+    href: "projects/"
+  };
+  function svcIcon(i) {
+    var s = document.createElement("span");
+    s.className = "pf-svc-icon";
+    s.setAttribute("aria-hidden", "true");
+    s.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + SVC_ICONS[i] + "</svg>";
+    return s;
+  }
+  function buildSvc07() {
+    var el = document.createElement("div");
+    el.id = "pf-svc-07";
+    el.className = "pf-svc-wide";
+    el.innerHTML =
+      '<span class="pf-svc-wide__num">07</span>' +
+      '<span class="pf-svc-wide__icon">' + ROBOT_SMALL + "</span>" +
+      '<div class="pf-svc-wide__text"><h3>' + SVC_07.title + "</h3><p>" + SVC_07.text + "</p></div>" +
+      '<a class="pf-svc-wide__btn" href="' + SVC_07.href + '">Learn more <span aria-hidden="true">→</span></a>' +
+      '<span class="pf-svc-wide__robot">' + ROBOT_BIG + "</span>";
+    return el;
+  }
+  function svcGrid() { return document.querySelector('[data-framer-name="Services Grid"]'); }
+  function servicesMissing() {
+    var g = svcGrid();
+    return !!g && (!document.getElementById("pf-svc-07") || g.querySelectorAll(".pf-svc-icon").length < 6);
+  }
+  function ensureServices() {
+    var g = svcGrid();
+    if (!g) return;
+    g.classList.add("pf-services-grid");
+    var cards = g.querySelectorAll(':scope > [data-framer-name="Service Card"]');
+    for (var i = 0; i < cards.length && i < SVC_ICONS.length; i++) {
+      var c = cards[i];
+      c.classList.add("pf-svc-card");
+      if (!c.querySelector(":scope > .pf-svc-icon")) c.insertBefore(svcIcon(i), c.firstChild);
+      var more = c.querySelector('[data-framer-name="More"] p');
+      if (more && more.textContent !== "Learn more") more.textContent = "Learn more";
+    }
+    if (!document.getElementById("pf-svc-07")) g.appendChild(buildSvc07());
   }
 
   new MutationObserver(function (records) {
-    if (extraReady && EXTRA.length && extraMissing()) queueExtra();
+    if (extraReady && ((EXTRA.length && extraMissing()) || servicesMissing())) queueExtra();
     for (var i = 0; i < records.length; i++) {
       var r = records[i];
       if (r.type === "childList") {
