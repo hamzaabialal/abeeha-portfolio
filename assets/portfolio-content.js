@@ -275,7 +275,19 @@ window.PORTFOLIO_CONTENT = {
   },
 
   "scopedText": [
-    { "within": ".framer-8mnrm6", "text": "View Project →" }
+    { "within": ".framer-8mnrm6", "text": "View Project →" },
+    { "within": ".framer-tp5g85", "text": "Quick answers about my development and AI automation services." },
+    { "within": ".framer-16j6hy0", "text": "What services do you offer?" },
+    { "within": ".framer-fglfpw", "text": "Full-stack development, web applications, AI solutions and workflow automation." },
+    { "within": ".framer-17zlk0g", "text": "Can you build complete web applications?" },
+    { "within": ".framer-1yk03n8", "text": "Yes! From frontend and backend to database and deployment." },
+    { "within": ".framer-cxxlgr", "text": "What AI automation solutions do you provide?" },
+    { "within": ".framer-1lycyby", "text": "AI chatbots, intelligent agents and automated workflows." },
+    { "within": ".framer-1w193h9", "text": "Which tools and technologies do you use?" },
+    { "within": ".framer-s3dmae", "text": "React, Next.js, JavaScript, Make, n8n and AI tools." },
+    { "within": ".framer-qboia6", "text": "Do you work with international clients?" },
+    { "within": ".framer-1iq7fc1", "text": "Yes! I work remotely with clients worldwide." },
+    { "within": ".framer-9xhcbf", "text": "Ask a Question" }
   ],
 
   "extraProjects": [
