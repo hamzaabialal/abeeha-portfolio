@@ -330,3 +330,10 @@
   object-position: center !important;
   background: #f5f4f0;
 }
+
+/* ---- Homepage · "Our Clients Say" testimonials: removed ---- */
+/* The section only holds placeholder testimonials. Framer re-renders the
+   page from its own data, so hide the section instead of deleting its HTML. */
+.framer-wzv16g {
+  display: none !important;
+}
