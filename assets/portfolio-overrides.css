@@ -561,3 +561,11 @@
   box-shadow: 0 8px 20px rgba(58, 66, 62, .25);
 }
 [data-framer-name="Submit Button"] button * { color: #e6eae7 !important; }
+
+/* Home > About > Core Expertise: longer items wrap on small screens instead of running off the card */
+.framer-pgfxkk { white-space: normal !important; max-width: 100% !important; }
+.framer-pgfxkk p { white-space: normal !important; }
+
+/* Contact > What happens next: the three step cards share one height */
+[data-framer-name="Next Steps"] { align-items: stretch !important; }
+[data-framer-name="Next Card"] { height: auto !important; align-self: stretch !important; }

@@ -29,6 +29,7 @@ window.PORTFOLIO_CONTENT = {
   "text": {
     "Creative": "Developer",
     "Joanne Alexander": "Abeeha Aamir",
+    "Download CV": "View CV",
     "Creative Strategist": "Software Developer",
     "Joanne.": "Abeeha.",
     "Joanne": "Abeeha",
@@ -37,7 +38,7 @@ window.PORTFOLIO_CONTENT = {
 
     "I am a creative strategist and product designer with 6+ years of experience helping brands turn ideas into clear, beautiful and useful digital experiences. I blend research, strategy and visual craft to design products people love to use.": "I am a developer who enjoys turning ideas into clean, reliable and user-friendly digital products. I care about readable code, responsive interfaces and thoughtful problem-solving, and I am always learning new tools to build things people love to use.",
     "• Product Design": "•  Frontend Development",
-    "• Branding & Visual Identity": "•  Backend & APIs",
+    "• Branding & Visual Identity": "•  Backend Development & APIs",
     "• Design Systems": "•  Responsive Web Design",
     "• User Research": "•  Databases & Version Control",
 
@@ -294,6 +295,7 @@ window.PORTFOLIO_CONTENT = {
     { "within": ".framer-9xhcbf", "text": "Ask a Question" }
   ],
 
+  "listExtra": { "within": ".framer-pgfxkk", "prefix": "•\u00a0\u00a0", "items": ["AI Workflow Automation", "AI Agents & Chatbots", "Make.com, n8n & Zapier", "API Integrations & Process Automation"] },
   "storyExtra": { "after": ".framer-1hcgvwu", "id": "pf-story-3", "text": "For me, every project is an opportunity to learn, solve a problem and turn an idea into something meaningful." },
 
   "extraProjects": [
@@ -355,7 +357,7 @@ window.PORTFOLIO_CONTENT = {
     }
   ],
   "links": [
-    { "selector": ".framer-ly12b8", "href": "assets/Abeeha-Aamir-Resume.pdf", "label": "Download Abeeha Aamir's CV (PDF, opens in a new tab)" },
+    { "selector": ".framer-ly12b8", "href": "assets/Abeeha-Aamir-Resume.pdf", "label": "View Abeeha Aamir's CV (PDF, opens in a new tab)" },
     { "selector": ".framer-15xwglg, .framer-1tecrea, .framer-lhpl2v, .framer-a6fu5g, .framer-18ibp5k, .framer-skw540", "href": "mailto:abeehaaamirr@gmail.com", "label": "Email Abeeha: abeehaaamirr@gmail.com" },
     { "selector": ".framer-12a88nl, .framer-z95ee4, .framer-1y0xpjo, .framer-1btkmgk, .framer-g6m2p6", "href": "tel:+923298891430", "label": "Call Abeeha: +92 329 8891430" },
     { "selector": ".framer-199atu3", "href": "https://github.com/abeehaaamirr", "label": "GitHub profile (opens in a new tab)" },

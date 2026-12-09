@@ -310,10 +310,10 @@
   var extraTimer = null;
   function queueExtra() {
     if (extraTimer) return;
-    extraTimer = setTimeout(function () { extraTimer = null; ensureExtra(); ensureServices(); ensureStory(); }, 50);
+    extraTimer = setTimeout(function () { extraTimer = null; ensureExtra(); ensureServices(); ensureStory(); ensureList(); }, 50);
   }
   // Wait for Framer's hydration, so React never sees a node it did not render.
-  var startExtra = function () { setTimeout(function () { extraReady = true; ensureExtra(); ensureServices(); ensureStory(); }, 400); };
+  var startExtra = function () { setTimeout(function () { extraReady = true; ensureExtra(); ensureServices(); ensureStory(); ensureList(); }, 400); };
   if (document.readyState === "complete") startExtra();
   else window.addEventListener("load", startExtra);
 
@@ -358,6 +358,28 @@
   }
   // About page · "My Story": the template has two paragraphs; add a third
   // one (a copy of the second, so it gets the same styling) after it.
+  // Extra lines appended to a list paragraph group (home "Core Expertise").
+  var LIST = C.listExtra;
+  function listBoxes() {
+    if (!LIST) return [];
+    return [].filter.call(document.querySelectorAll(LIST.within), function (box) {
+      return !!box.querySelector("p") && !box.querySelector("[data-pf-list]");
+    });
+  }
+  function listMissing() { return listBoxes().length > 0; }
+  function ensureList() {
+    listBoxes().forEach(function (box) {
+      var ps = box.querySelectorAll("p");
+      var last = ps[ps.length - 1];
+      LIST.items.forEach(function (t) {
+        var p = last.cloneNode(true);
+        p.setAttribute("data-pf-list", "");
+        p.textContent = (LIST.prefix || "") + t;
+        box.appendChild(p);
+      });
+    });
+  }
+
   var STORY = C.storyExtra;
   function storyMissing() {
     return !!STORY && !!document.querySelector(STORY.after) && !document.getElementById(STORY.id);
@@ -400,7 +422,7 @@
   }
 
   new MutationObserver(function (records) {
-    if (extraReady && ((EXTRA.length && extraMissing()) || servicesMissing() || storyMissing())) queueExtra();
+    if (extraReady && ((EXTRA.length && extraMissing()) || servicesMissing() || storyMissing() || listMissing())) queueExtra();
     for (var i = 0; i < records.length; i++) {
       var r = records[i];
       if (r.type === "childList") {
