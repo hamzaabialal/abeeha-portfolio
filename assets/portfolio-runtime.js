@@ -244,7 +244,10 @@
   // and the overrides in portfolio-overrides.css) with its own text,
   // screenshots and link. They are added after Framer has hydrated, in order,
   // and put back if a Framer re-render ever removes them.
-  var EXTRA = C.extraProjects || [];
+  // The home page shows only the first 3 projects; "View all projects" opens
+  // projects/, which lists every project. Set "extraProjectsOnHome": true in
+  // portfolio-content.js to show projects 04+ on the home page again.
+  var EXTRA = C.extraProjectsOnHome === false ? [] : (C.extraProjects || []);
   var extraReady = false;
   function buildExtra(src, X) {
     var el = src.cloneNode(true);

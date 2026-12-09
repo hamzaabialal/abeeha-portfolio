@@ -298,6 +298,7 @@ window.PORTFOLIO_CONTENT = {
   "listExtra": { "within": ".framer-pgfxkk", "prefix": "•\u00a0\u00a0", "items": ["AI Workflow Automation", "AI Agents & Chatbots", "Make.com, n8n & Zapier", "API Integrations & Process Automation"] },
   "storyExtra": { "after": ".framer-1hcgvwu", "id": "pf-story-3", "text": "For me, every project is an opportunity to learn, solve a problem and turn an idea into something meaningful." },
 
+  "extraProjectsOnHome": false,
   "extraProjects": [
     {
       "id": "pf-project-04",
