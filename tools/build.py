@@ -132,6 +132,43 @@ def replace_meta(s, page):
     return s
 
 
+def remove_elements(s, classes):
+    """Remove whole <div class="CLASS ..."> elements (with their content), e.g.
+    the hidden template testimonials, so they are not in the page source."""
+    for cls in classes:
+        while True:
+            m = re.search(r'<div class="' + re.escape(cls) + r'[" ]', s)
+            if not m:
+                break
+            i, depth = m.start(), 0
+            for t in re.finditer(r"<(/?)div\b[^>]*>", s[i:]):
+                depth += -1 if t.group(1) else 1
+                if depth == 0:
+                    s = s[:i] + s[i + t.end():]
+                    break
+            else:
+                break
+    return s
+
+
+def absolute_urls(s, site, name):
+    """Share previews (WhatsApp, LinkedIn...) and search engines need full
+    addresses: the clean page URL and an absolute image URL."""
+    if not site:
+        return s
+    site = site.rstrip("/")
+    page = "/" if name == "index.html" else "/" + name[:-5]
+    s = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + site + page + m.group(2), s)
+    s = re.sub(r'(<meta property="og:url" content=")[^"]*(")', lambda m: m.group(1) + site + page + m.group(2), s)
+    def img(m):
+        v = m.group(2)
+        if not re.match(r"https?://", v):
+            v = site + "/" + v.lstrip("./")
+        return m.group(1) + v + m.group(3)
+    s = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")([^"]*)(")', img, s)
+    return s
+
+
 def main():
     content = load_content()
     for name in PAGES:
@@ -143,6 +180,8 @@ def main():
         s = replace_scoped(s, content.get("scopedText", []))
         s = replace_text(s, content["text"])
         s = replace_meta(s, content["pages"][name])
+        s = absolute_urls(s, content.get("siteUrl", ""), name)
+        s = remove_elements(s, content.get("removeElements", []))
         s = s.replace("</head>", '<link rel="stylesheet" href="assets/portfolio-overrides.css"><link rel="stylesheet" href="assets/theme.css"><script src="assets/theme.js"></script></head>', 1)
         s = s.replace("</body>", RUNTIME_TAGS + "</body>", 1)
         (ROOT / name).write_text(s, encoding="utf-8", newline="")

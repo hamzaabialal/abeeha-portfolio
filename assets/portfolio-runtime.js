@@ -433,17 +433,23 @@
   }
 
   new MutationObserver(function (records) {
-    if (extraReady && ((EXTRA.length && extraMissing()) || servicesMissing() || storyMissing() || listMissing())) queueExtra();
+    // Text and colours first, each record on its own, so one failure can
+    // never leave template text (e.g. "Joanne Alexander") on the page.
     for (var i = 0; i < records.length; i++) {
       var r = records[i];
-      if (r.type === "childList") {
-        for (var j = 0; j < r.addedNodes.length; j++) walk(r.addedNodes[j]);
-      } else if (r.type === "characterData") {
-        fixText(r.target);
-      } else if (r.type === "attributes") {
-        fixEl(r.target);
-      }
+      try {
+        if (r.type === "childList") {
+          for (var j = 0; j < r.addedNodes.length; j++) walk(r.addedNodes[j]);
+        } else if (r.type === "characterData") {
+          fixText(r.target);
+        } else if (r.type === "attributes") {
+          fixEl(r.target);
+        }
+      } catch (err) {}
     }
+    try {
+      if (extraReady && ((EXTRA.length && extraMissing()) || servicesMissing() || storyMissing() || listMissing())) queueExtra();
+    } catch (err) {}
   }).observe(document.documentElement, {
     subtree: true,
     childList: true,
@@ -451,6 +457,14 @@
     attributes: true,
     attributeFilter: ["style", "src", "srcset", "fill", "stroke", "viewBox"]
   });
+
+  // Safety net for slow connections: while Framer may still re-render the
+  // page, check all text again every 0.7 s for the first 20 seconds.
+  var textSweeps = 0;
+  var textSweep = setInterval(function () {
+    try { if (document.body) walk(document.body); } catch (err) {}
+    if (++textSweeps > 28) clearInterval(textSweep);
+  }, 700);
 
   // Safety net: recolour CSS rules that Framer inserts through the CSSOM
   // (insertRule does not show up as a DOM mutation).
