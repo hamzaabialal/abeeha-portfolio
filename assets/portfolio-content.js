@@ -34,7 +34,7 @@ window.PORTFOLIO_CONTENT = {
     "Joanne.": "Abeeha.",
     "Joanne": "Abeeha",
     "JOANNE": "Abeeha",
-    "ALEXANDER": "AAMIR",
+    "ALEXANDER": "Aamir",
 
     "I am a creative strategist and product designer with 6+ years of experience helping brands turn ideas into clear, beautiful and useful digital experiences. I blend research, strategy and visual craft to design products people love to use.": "I am a developer who enjoys turning ideas into clean, reliable and user-friendly digital products. I care about readable code, responsive interfaces and thoughtful problem-solving, and I am always learning new tools to build things people love to use.",
     "• Product Design": "•  Frontend Development",
