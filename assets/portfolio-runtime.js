@@ -191,9 +191,17 @@
     var seg = url.pathname.split("/").pop().replace(/\.html$/, "");
     if (!(seg in PAGES)) return null;
     var file = PAGES[seg];
-    var here = location.pathname.split("/").pop() || "index.html";
+    var hereSeg = location.pathname.split("/").pop().replace(/\.html$/, "");
+    var here = PAGES[hereSeg] || "index.html";
     if (file === here && url.hash) return null; // same-page anchor: let Framer scroll
-    return file + url.search + url.hash;
+    return pageUrl(file) + url.search + url.hash;
+  }
+  // On the live site (Vercel, "cleanUrls") pages are /, /about, /services and
+  // /contact, without ".html". The local preview server needs the file names.
+  var LOCAL = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  function pageUrl(file) {
+    if (LOCAL) return file;
+    return file === "index.html" ? "/" : "/" + file.replace(/\.html$/, "");
   }
 
   function go(e) {
