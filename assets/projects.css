@@ -3,6 +3,14 @@
  * Mirrors the Framer template's look: ash-grey palette, Anton display
  * headings with a Mr Dafoe script accent, Poppins body text, pill nav.
  */
+/* The Mr Dafoe capital "A" reads as a small "a"; take only "A" from Yellowtail. */
+@font-face {
+  font-family: "PF Capital A";
+  src: url("fonts/yellowtail-capital-a.woff2") format("woff2");
+  unicode-range: U+0041;
+  font-display: swap;
+}
+
 :root {
   --ash-900: #262b28;
   --ash-800: #2f3532;
@@ -19,7 +27,7 @@
   --container: 1100px;
   --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
-  --font-script: "Mr Dafoe", "Segoe Script", cursive;
+  --font-script: "PF Capital A", "Mr Dafoe", "Segoe Script", cursive;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
