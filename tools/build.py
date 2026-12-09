@@ -142,7 +142,7 @@ def main():
         s = replace_scoped(s, content.get("scopedText", []))
         s = replace_text(s, content["text"])
         s = replace_meta(s, content["pages"][name])
-        s = s.replace("</head>", '<link rel="stylesheet" href="assets/portfolio-overrides.css"></head>', 1)
+        s = s.replace("</head>", '<link rel="stylesheet" href="assets/portfolio-overrides.css"><link rel="stylesheet" href="assets/theme.css"><script src="assets/theme.js"></script></head>', 1)
         s = s.replace("</body>", RUNTIME_TAGS + "</body>", 1)
         (ROOT / name).write_text(s, encoding="utf-8", newline="")
         left = len(re.findall(r"(?i)joanne", re.sub(r'data-framer-name="[^"]*"', "", s)))

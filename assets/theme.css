@@ -1,0 +1,71 @@
+/* Light / dark theme (see theme.js).
+   Light mode turns the site's dark ash-grey design into its light mirror:
+   the whole page is inverted with its hues kept (invert + hue-rotate), so
+   dark sections become light and light cards become dark, on every page,
+   without a second set of colours. Photos and screenshots are inverted back
+   so they always show their real colours. The filter sits on the root
+   element, which keeps the fixed header and buttons working. */
+html { background-color: #3a423d; }
+
+html[data-theme="light"] {
+  /* brightness + contrast soften the result: page about #d4dad6, former
+     light cards a dark ash close to #262b28 instead of pure black. */
+  filter: invert(1) hue-rotate(180deg) brightness(1.12) contrast(0.9);
+}
+html[data-theme="light"] img,
+html[data-theme="light"] video,
+html[data-theme="light"] iframe,
+html[data-theme="light"] canvas,
+html[data-theme="light"] [style*="background-image"] {
+  /* exact reverse of the page filter above */
+  filter: contrast(1.1111) brightness(0.8929) hue-rotate(180deg) invert(1);
+}
+/* An image inside an element that is already switched back stays as it is. */
+html[data-theme="light"] [style*="background-image"] img {
+  filter: none;
+}
+
+html.pf-theme-anim { transition: filter 0.45s ease; }
+
+/* The switch: a round button at the bottom right of every page, above the
+   scroll-to-top button. */
+.pf-theme-toggle {
+  position: fixed;
+  right: 24px;
+  bottom: 140px;
+  z-index: 2147483000;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(230, 234, 231, 0.18);
+  background: rgba(47, 53, 50, 0.85);
+  color: #e6eae7;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+.pf-theme-toggle:hover {
+  transform: translateY(-2px);
+  background: rgba(58, 66, 61, 0.95);
+  border-color: rgba(230, 234, 231, 0.35);
+}
+.pf-theme-toggle:focus-visible {
+  outline: 2px solid #e6eae7;
+  outline-offset: 3px;
+}
+.pf-theme-toggle svg { display: block; transition: transform 0.45s ease; }
+.pf-theme-toggle:hover svg { transform: rotate(20deg); }
+
+@media (max-width: 640px) {
+  .pf-theme-toggle { right: 16px; bottom: 128px; width: 46px; height: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.pf-theme-anim { transition: none; }
+  .pf-theme-toggle, .pf-theme-toggle svg { transition: none; }
+}
