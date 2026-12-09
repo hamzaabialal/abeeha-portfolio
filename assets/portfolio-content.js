@@ -89,7 +89,7 @@ window.PORTFOLIO_CONTENT = {
     "Marketing Director, Bloom": "Role, Company",
     "“A true creative partner. She understands both the business and the people using it.”": "“Placeholder testimonial — replace or remove once you have real feedback.”",
 
-    "Let's create something meaningful together.": "Let's build something meaningful together.",
+    "Let's create something meaningful together.": "Let's Create, Automate & Innovate Together.",
     "hello@joannealexander.com": "abeehaaamirr@gmail.com",
     "+123-456-7890": "+92 329 8891430",
     "Mon – Fri, 9am – 6pm": "Mon – Sat, 10am – 10pm",
@@ -160,13 +160,15 @@ window.PORTFOLIO_CONTENT = {
     "Editorial, conversion-focused websites built in Framer and ready to grow with your business.": "Designing and developing fast, modern and responsive websites tailored to your brand and business goals.",
     "Creative Strategy": "Maintenance & Optimization",
     "Positioning, messaging and creative direction that connect business goals with real people.": "Keeping your website secure, updated and performing at its best through continuous improvements and support.",
-    "We start with a call to understand your goals, audience, timeline and constraints.": "We start with a call to understand your goals, users, timeline and requirements.",
-    "Define": "Plan",
-    "I turn research into a clear strategy, scope and roadmap we both agree on.": "I turn requirements into a clear technical plan, scope and roadmap we both agree on.",
-    "Design": "Build",
-    "Concepts, iterations and prototypes, refined together with your feedback.": "Iterative development with regular updates, demos and your feedback.",
+    "A simple, transparent process that keeps you involved at every step — no surprises, just steady progress.": "Every great solution starts with an idea. I bring it to life through clean code, smart technology and intelligent automation.",
+    "Discover": "Analyze",
+    "We start with a call to understand your goals, audience, timeline and constraints.": "I understand your vision, business goals and challenges to identify the right digital solutions.",
+    "Define": "Engineer",
+    "I turn research into a clear strategy, scope and roadmap we both agree on.": "I design and develop scalable web applications with seamless frontend, backend and database integration.",
+    "Design": "Automate",
+    "Concepts, iterations and prototypes, refined together with your feedback.": "I connect AI, intelligent agents and smart workflows to eliminate repetitive tasks and simplify operations.",
     "Deliver": "Launch",
-    "Final files, developer handoff and launch support so everything goes smoothly.": "Testing, deployment and handover so everything goes live smoothly.",
+    "Final files, developer handoff and launch support so everything goes smoothly.": "I test, deploy and refine every solution to ensure smooth performance, reliability and room to grow.",
     "$1,800": "$XXX",
     "For small brands and founders who need a strong first impression.": "For small businesses and founders who need a strong online presence.",
     "✓ Logo or landing page": "✓  Landing page or small website",
@@ -200,6 +202,7 @@ window.PORTFOLIO_CONTENT = {
   },
 
   "images": {
+    "1LpIZ0HXEmk9oVakTx3w7f1JB4": "assets/images/how-i-work-desk.webp",
     "eQUTXQ8rByuwp6lukPpwibpYYg0": "assets/images/techticks-office.webp",
     "qwDvSo0wyH4CBjsPBRbzgFhz9fw": "assets/images/abeeha-portrait.webp",
     "VdvtmjCwdrHBZJznP2uG4jNrQY": "assets/images/abeeha-portrait.webp",
@@ -270,7 +273,7 @@ window.PORTFOLIO_CONTENT = {
     "Va7JZRjhvpxtbQAtScl7FWyws": "Placeholder client photo",
     "tnkQKs6bGodGofwfeF2QYS5g": "Placeholder client photo",
     "c7Ufc5JgRXBihlEgDntv5sWL7s": "Placeholder client photo",
-    "1LpIZ0HXEmk9oVakTx3w7f1JB4": "Hands arranging printed layouts on a table during a planning session",
+    "1LpIZ0HXEmk9oVakTx3w7f1JB4": "Desk with a laptop showing code, app wireframes, an AI workflow sketch, a Code. Automate. Innovate. mug and React, Next.js and AI Automation books",
     "eQUTXQ8rByuwp6lukPpwibpYYg0": "Techticks office at Chughtai Complex, Bahawalpur"
   },
 

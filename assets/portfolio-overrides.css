@@ -488,3 +488,58 @@
 /* Equal-height service cards in each row */
 .pf-services-grid { align-items: stretch !important; }
 .pf-svc-card { height: auto !important; }
+
+/* ---- Services page · "How I Work" photo: keep the whole 16:9 desk image ---- */
+.framer-sq3e18 {
+  height: auto !important;
+  aspect-ratio: 976 / 550 !important;
+}
+
+/* ---- Header nav · highlight the page you are on ---- */
+/* Framer marks the current page's link with data-framer-page-link-current.
+   Desktop: the other links are dimmed a little, the current one stays bright
+   with a rounded bar under it (it grows in on load); hovering any link grows
+   the same bar from the centre. Mobile menu: the current link is underlined.
+   The logo, the "Let's talk" button and the footer are not affected. */
+[data-framer-name="Nav"] [data-framer-name="Links"] a {
+  position: relative;
+  opacity: 0.72;
+  transition: opacity 0.25s ease;
+}
+[data-framer-name="Nav"] [data-framer-name="Links"] a:hover,
+[data-framer-name="Nav"] [data-framer-name="Links"] a[data-framer-page-link-current="true"] {
+  opacity: 1;
+}
+[data-framer-name="Nav"] [data-framer-name="Links"] a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #e6eae7;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(.2, .7, .2, 1);
+}
+[data-framer-name="Nav"] [data-framer-name="Links"] a:hover::after {
+  transform: scaleX(0.6);
+}
+[data-framer-name="Nav"] [data-framer-name="Links"] a[data-framer-page-link-current="true"]::after {
+  transform: scaleX(1);
+  animation: pf-nav-bar 0.5s cubic-bezier(.2, .7, .2, 1) both;
+}
+@keyframes pf-nav-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+[data-framer-name="Mobile Menu"] a[data-framer-page-link-current="true"]:not([data-framer-name="CTA"]) {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 7px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-framer-name="Nav"] [data-framer-name="Links"] a,
+  [data-framer-name="Nav"] [data-framer-name="Links"] a::after { transition: none; animation: none; }
+}
