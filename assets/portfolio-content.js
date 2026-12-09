@@ -355,6 +355,7 @@ window.PORTFOLIO_CONTENT = {
     }
   ],
   "links": [
+    { "selector": ".framer-ly12b8", "href": "assets/Abeeha-Aamir-Resume.pdf", "label": "Download Abeeha Aamir's CV (PDF, opens in a new tab)" },
     { "selector": ".framer-15xwglg, .framer-1tecrea, .framer-lhpl2v, .framer-a6fu5g, .framer-18ibp5k, .framer-skw540", "href": "mailto:abeehaaamirr@gmail.com", "label": "Email Abeeha: abeehaaamirr@gmail.com" },
     { "selector": ".framer-12a88nl, .framer-z95ee4, .framer-1y0xpjo, .framer-1btkmgk, .framer-g6m2p6", "href": "tel:+923298891430", "label": "Call Abeeha: +92 329 8891430" },
     { "selector": ".framer-199atu3", "href": "https://github.com/abeehaaamirr", "label": "GitHub profile (opens in a new tab)" },

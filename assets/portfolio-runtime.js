@@ -208,6 +208,11 @@
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
+    // The CV (PDF) opens in a new tab, where it can be viewed or saved.
+    if (/\.pdf($|[?#])/i.test(href)) {
+      window.open(href, "_blank", "noopener");
+      return;
+    }
     // External profiles/maps open in a new tab; mailto:/tel: and pages load here.
     if (/^https?:\/\//i.test(href) && href.indexOf(location.origin) !== 0) {
       window.open(href, "_blank", "noopener");
