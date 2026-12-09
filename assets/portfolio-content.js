@@ -409,6 +409,12 @@ window.PORTFOLIO_CONTENT = {
     "rgba(246, 240, 232, 0.8)": "rgba(246, 240, 232, 1)"
   },
 
+  "contactForm": {
+    "endpoint": "",
+    "email": "abeehaaamirr@gmail.com",
+    "extraServices": ["AI Automation"]
+  },
+
   "pages": {
     "index.html": {
       "title": "Abeeha Aamir — Developer Portfolio",

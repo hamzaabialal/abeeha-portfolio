@@ -1,0 +1,278 @@
+/* Contact page form.
+   The Framer form only submits on Framer's own hosting, so on this site
+   "Send message" did nothing. This script takes over the form:
+   - sends the message to a Google Sheet through a Google Apps Script web app
+     (PORTFOLIO_CONTENT.contactForm.endpoint, see tools/contact-form-google-sheets.gs);
+   - until that address is set, opens the visitor's email app with the
+     message filled in, addressed to contactForm.email;
+   - replaces the browser's own "What do you need?" list (blue highlight)
+     with a list in the site's colours, and adds the extra services.
+   Framer re-renders the page after loading, so everything is re-applied
+   whenever it goes missing. */
+(function () {
+  var C = (window.PORTFOLIO_CONTENT && window.PORTFOLIO_CONTENT.contactForm) || {};
+  var FORM_SEL = 'form[data-framer-name="Contact Form"]';
+  var EXTRA = C.extraServices || [];
+
+  function form() {
+    var list = document.querySelectorAll(FORM_SEL);
+    for (var i = 0; i < list.length; i++) if (list[i].offsetParent) return list[i];
+    return list[0] || null;
+  }
+
+  // ---- service list -------------------------------------------------------
+  function options(select) {
+    var out = [];
+    for (var i = 0; i < select.options.length; i++) {
+      var o = select.options[i];
+      out.push({ value: o.value, label: o.textContent, placeholder: o.disabled || o.value === "" });
+    }
+    // Extra services go before "Something else".
+    EXTRA.forEach(function (label) {
+      for (var j = 0; j < out.length; j++) if (out[j].label === label) return;
+      var at = out.length;
+      for (var k = 0; k < out.length; k++) if (/something else/i.test(out[k].label)) { at = k; break; }
+      out.splice(at, 0, { value: label, label: label, placeholder: false });
+    });
+    return out;
+  }
+
+  function ensureNativeOption(select, value) {
+    for (var i = 0; i < select.options.length; i++) if (select.options[i].value === value) return;
+    var o = document.createElement("option");
+    o.value = value;
+    o.textContent = value;
+    select.appendChild(o);
+  }
+
+  var CHEVRON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var uid = 0;
+
+  function buildSelect(select) {
+    var wrap = select.parentElement;
+    if (!wrap || wrap.querySelector(".pf-select")) return;
+    var opts = options(select);
+    var id = "pf-select-list-" + (++uid);
+    var box = document.createElement("div");
+    box.className = "pf-select";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pf-select__button";
+    btn.setAttribute("aria-haspopup", "listbox");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", id);
+    btn.setAttribute("aria-label", "What do you need?");
+    btn.innerHTML = '<span class="pf-select__value"></span>' + CHEVRON;
+    var list = document.createElement("ul");
+    list.className = "pf-select__list";
+    list.id = id;
+    list.setAttribute("role", "listbox");
+    list.hidden = true;
+    opts.forEach(function (o) {
+      if (o.placeholder) return;
+      var li = document.createElement("li");
+      li.className = "pf-select__option";
+      li.setAttribute("role", "option");
+      li.setAttribute("data-value", o.value);
+      li.textContent = o.label;
+      list.appendChild(li);
+    });
+    box.appendChild(btn);
+    box.appendChild(list);
+    wrap.appendChild(box);
+    wrap.classList.add("pf-select-wrap");
+    select.setAttribute("tabindex", "-1");
+    select.setAttribute("aria-hidden", "true");
+
+    var placeholder = (opts[0] && opts[0].placeholder) ? opts[0].label : "Select a service…";
+    var active = -1;
+    function items() { return list.querySelectorAll(".pf-select__option"); }
+    function show() {
+      var v = box.getAttribute("data-value") || "";
+      var label = btn.querySelector(".pf-select__value");
+      label.textContent = v || placeholder;
+      box.classList.toggle("is-empty", !v);
+      var it = items();
+      for (var i = 0; i < it.length; i++) {
+        var on = it[i].getAttribute("data-value") === v;
+        it[i].setAttribute("aria-selected", on ? "true" : "false");
+      }
+    }
+    function mark(i) {
+      var it = items();
+      if (!it.length) return;
+      active = (i + it.length) % it.length;
+      for (var k = 0; k < it.length; k++) it[k].classList.toggle("is-active", k === active);
+      it[active].scrollIntoView({ block: "nearest" });
+    }
+    function open() {
+      list.hidden = false;
+      box.classList.add("is-open");
+      btn.setAttribute("aria-expanded", "true");
+      var it = items(), v = box.getAttribute("data-value");
+      var cur = 0;
+      for (var i = 0; i < it.length; i++) if (it[i].getAttribute("data-value") === v) cur = i;
+      mark(cur);
+    }
+    function close() {
+      list.hidden = true;
+      box.classList.remove("is-open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+    function choose(i) {
+      var it = items();
+      if (!it[i]) return;
+      var v = it[i].getAttribute("data-value");
+      box.setAttribute("data-value", v);
+      ensureNativeOption(select, v);
+      try { select.value = v; } catch (e) {}
+      box.classList.remove("is-invalid");
+      show();
+      close();
+      btn.focus();
+    }
+    btn.addEventListener("click", function () { list.hidden ? open() : close(); });
+    btn.addEventListener("keydown", function (e) {
+      var k = e.key;
+      if (list.hidden && (k === "ArrowDown" || k === "ArrowUp" || k === "Enter" || k === " ")) { e.preventDefault(); open(); return; }
+      if (list.hidden) return;
+      if (k === "ArrowDown") { e.preventDefault(); mark(active + 1); }
+      else if (k === "ArrowUp") { e.preventDefault(); mark(active - 1); }
+      else if (k === "Home") { e.preventDefault(); mark(0); }
+      else if (k === "End") { e.preventDefault(); mark(items().length - 1); }
+      else if (k === "Enter" || k === " ") { e.preventDefault(); choose(active); }
+      else if (k === "Escape" || k === "Tab") { close(); }
+    });
+    list.addEventListener("mousemove", function (e) {
+      var li = e.target.closest(".pf-select__option");
+      if (!li) return;
+      var it = items();
+      for (var i = 0; i < it.length; i++) if (it[i] === li && i !== active) mark(i);
+    });
+    list.addEventListener("click", function (e) {
+      var li = e.target.closest(".pf-select__option");
+      if (!li) return;
+      var it = items();
+      for (var i = 0; i < it.length; i++) if (it[i] === li) choose(i);
+    });
+    document.addEventListener("click", function (e) { if (!box.contains(e.target)) close(); });
+    // Keep a choice made before Framer re-rendered the form.
+    if (select.value && !select.options[select.selectedIndex].disabled) box.setAttribute("data-value", select.value);
+    show();
+  }
+
+  // ---- sending --------------------------------------------------------------
+  function field(f, name) {
+    var el = f.querySelector('[name="' + name + '"]');
+    return el ? String(el.value || "").trim() : "";
+  }
+
+  function status(f, kind, text) {
+    var el = f.querySelector(".pf-form-status");
+    if (!el) {
+      el = document.createElement("p");
+      el.className = "pf-form-status";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      f.appendChild(el);
+    }
+    el.className = "pf-form-status" + (kind ? " is-" + kind : "");
+    el.textContent = text || "";
+  }
+
+  function invalid(f, name) {
+    var el = f.querySelector('[name="' + name + '"]');
+    if (name === "Service") {
+      var box = f.querySelector(".pf-select");
+      if (box) { box.classList.add("is-invalid"); box.querySelector("button").focus(); return; }
+    }
+    if (el) el.focus();
+  }
+
+  // Empty the fields. Framer keeps its own copy of each value, so set them
+  // the way typing does instead of only calling form.reset().
+  function clear(f) {
+    var els = f.querySelectorAll('input[name="Name"], input[name="Email"], textarea[name="Message"]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), "value").set;
+      setter.call(el, "");
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  }
+
+  var sending = false;
+  function submit(e) {
+    var f = e.target;
+    if (!f || !f.matches || !f.matches(FORM_SEL)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (sending) return;
+
+    var box = f.querySelector(".pf-select");
+    var data = {
+      name: field(f, "Name"),
+      email: field(f, "Email"),
+      service: (box && box.getAttribute("data-value")) || field(f, "Service"),
+      message: field(f, "Message"),
+      website: field(f, "pf_website"),
+      page: location.href
+    };
+    if (!data.name) { status(f, "error", "Please enter your name."); return invalid(f, "Name"); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) { status(f, "error", "Please enter a valid email address."); return invalid(f, "Email"); }
+    if (!data.service) { status(f, "error", "Please choose what you need."); return invalid(f, "Service"); }
+    if (!data.message) { status(f, "error", "Please write a short message."); return invalid(f, "Message"); }
+    if (data.website) { status(f, "ok", "Thank you! Your message has been sent."); return; } // bot
+
+    if (!C.endpoint) {
+      var body = "Name: " + data.name + "\nEmail: " + data.email + "\nService: " + data.service + "\n\n" + data.message;
+      location.href = "mailto:" + (C.email || "") + "?subject=" + encodeURIComponent("Portfolio enquiry: " + data.service) + "&body=" + encodeURIComponent(body);
+      status(f, "ok", "Your email app is opening with your message — just press send.");
+      return;
+    }
+
+    sending = true;
+    var btn = f.querySelector('button[type="submit"]');
+    if (btn) btn.setAttribute("aria-busy", "true");
+    f.classList.add("is-sending");
+    status(f, "", "Sending…");
+    var params = new URLSearchParams();
+    Object.keys(data).forEach(function (k) { params.append(k, data[k]); });
+    fetch(C.endpoint, { method: "POST", body: params })
+      .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
+      .then(function (res) {
+        if (!res || res.ok === false) throw new Error("not saved");
+        clear(f);
+        if (box) { box.removeAttribute("data-value"); var v = box.querySelector(".pf-select__value"); if (v) v.textContent = "Select a service…"; box.classList.add("is-empty"); }
+        status(f, "ok", "Thank you! Your message has been sent. I'll reply within 24 hours.");
+      })
+      .catch(function () {
+        status(f, "error", "Sorry, the message could not be sent. Please email me at " + (C.email || "my email") + ".");
+      })
+      .then(function () {
+        sending = false;
+        f.classList.remove("is-sending");
+        if (btn) btn.removeAttribute("aria-busy");
+      });
+  }
+  // Capture phase, so Framer's own submit handler never runs.
+  window.addEventListener("submit", submit, true);
+
+  function ensure() {
+    var f = form();
+    if (!f) return;
+    f.setAttribute("novalidate", "");
+    if (!f.querySelector('[name="pf_website"]')) {
+      var hp = document.createElement("input");
+      hp.type = "text"; hp.name = "pf_website"; hp.tabIndex = -1; hp.autocomplete = "off";
+      hp.className = "pf-form-hp"; hp.setAttribute("aria-hidden", "true");
+      f.appendChild(hp);
+    }
+    var sel = f.querySelector('select[name="Service"]');
+    if (sel) buildSelect(sel);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ensure);
+  else ensure();
+  setInterval(ensure, 500);
+})();

@@ -19,6 +19,7 @@ PAGES = ["index.html", "about.html", "services.html", "contact.html"]
 RUNTIME_TAGS = (
     '<script src="assets/portfolio-content.js"></script>'
     '<script src="assets/portfolio-runtime.js"></script>'
+    '<script src="assets/contact-form.js"></script>'
 )
 
 
