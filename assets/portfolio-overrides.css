@@ -638,7 +638,15 @@
 .pf-form-status:empty { display: none; }
 .pf-form-status.is-ok { color: #2f5d3f; }
 .pf-form-status.is-error { color: #9c3d2a; }
-form.is-sending [type="submit"] { opacity: .7; pointer-events: none; }
+form.is-sending [type="submit"] { opacity: .7; pointer-events: none; cursor: progress; }
+/* Spinner on "Send message" while the message is being saved. */
+form.is-sending [type="submit"]::after {
+  content: ""; position: absolute; right: 18px; top: 50%; width: 16px; height: 16px; margin-top: -8px;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+  animation: pf-spin .7s linear infinite;
+}
+@keyframes pf-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { form.is-sending [type="submit"]::after { animation-duration: 2s; } }
 
 /* ---- No Framer branding: footer "Made with Framer" text and the floating
    "Made in Framer" badge (also stripped from the HTML by tools/build.py;

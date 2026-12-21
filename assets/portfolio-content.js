@@ -435,7 +435,7 @@ window.PORTFOLIO_CONTENT = {
   "removeElements": ["framer-wzv16g", "framer-1k2qkba", "#__framer-badge-container"],
 
   "contactForm": {
-    "endpoint": "",
+    "endpoint": "/api/contact",
     "email": "abeehaaamirr@gmail.com",
     "extraServices": ["AI Automation"]
   },

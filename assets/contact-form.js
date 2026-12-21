@@ -1,10 +1,11 @@
 /* Contact page form.
    The Framer form only submits on Framer's own hosting, so on this site
    "Send message" did nothing. This script takes over the form:
-   - sends the message to a Google Sheet through a Google Apps Script web app
-     (PORTFOLIO_CONTENT.contactForm.endpoint, see tools/contact-form-google-sheets.gs);
-   - until that address is set, opens the visitor's email app with the
-     message filled in, addressed to contactForm.email;
+   - sends the message to /api/contact (api/contact.js, a Vercel function),
+     which appends it as a row to the Google Sheet; set up once as described
+     in docs/contact-form-setup.md. The address is
+     PORTFOLIO_CONTENT.contactForm.endpoint; if it is empty, the visitor's
+     email app opens with the message filled in instead;
    - replaces the browser's own "What do you need?" list (blue highlight)
      with a list in the site's colours, and adds the extra services.
    Framer re-renders the page after loading, so everything is re-applied
@@ -234,6 +235,7 @@
   }
 
   var sending = false;
+  var lastSent = ""; // the last message saved, so it is not sent twice
   function submit(e) {
     var f = e.target;
     if (!f || !f.matches || !f.matches(FORM_SEL)) return;
@@ -242,10 +244,16 @@
     if (sending) return;
 
     var box = f.querySelector(".pf-select");
+    // The service's name as shown ("Full-Stack Web App"), not its internal value.
+    var chosen = box && box.getAttribute("data-value") ? box.querySelector(".pf-select__value").textContent : "";
+    if (!chosen) {
+      var sel = f.querySelector('select[name="Service"]');
+      if (sel && sel.value && sel.selectedIndex > -1 && !sel.options[sel.selectedIndex].disabled) chosen = sel.options[sel.selectedIndex].textContent;
+    }
     var data = {
       name: field(f, "Name"),
       email: field(f, "Email"),
-      service: (box && box.getAttribute("data-value")) || field(f, "Service"),
+      service: String(chosen || "").trim(),
       message: field(f, "Message"),
       website: field(f, "pf_website"),
       page: location.href
@@ -263,28 +271,43 @@
       return;
     }
 
+    var key = [data.name, data.email, data.service, data.message].join("\u0000");
+    if (key === lastSent) { status(f, "ok", "This message has already been sent. Thank you!"); return; }
+
     sending = true;
     var btn = f.querySelector('button[type="submit"]');
-    if (btn) btn.setAttribute("aria-busy", "true");
+    if (btn) { btn.setAttribute("aria-busy", "true"); btn.disabled = true; }
     f.classList.add("is-sending");
     status(f, "", "Sending…");
-    var params = new URLSearchParams();
-    Object.keys(data).forEach(function (k) { params.append(k, data[k]); });
-    fetch(C.endpoint, { method: "POST", body: params })
-      .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
+    var FIELD_NAMES = { name: "Name", email: "Email", service: "Service", message: "Message" };
+    fetch(C.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: data.name, email: data.email, service: data.service, message: data.message, website: data.website })
+    })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (res) { res.httpOk = r.ok; return res; });
+      })
       .then(function (res) {
-        if (!res || res.ok === false) throw new Error("not saved");
+        if (res.error === "invalid" && res.fields) {
+          var first = Object.keys(res.fields)[0];
+          status(f, "error", res.fields[first]);
+          invalid(f, FIELD_NAMES[first] || "Name");
+          return;
+        }
+        if (!res.httpOk || !res.ok) throw new Error(res.error || "not saved");
+        lastSent = key;
         clear(f);
         if (box) { box.removeAttribute("data-value"); var v = box.querySelector(".pf-select__value"); if (v) v.textContent = "Select a service…"; box.classList.add("is-empty"); }
         status(f, "ok", "Thank you! Your message has been sent. I'll reply within 24 hours.");
       })
       .catch(function () {
-        status(f, "error", "Sorry, the message could not be sent. Please email me at " + (C.email || "my email") + ".");
+        status(f, "error", "Sorry, the message could not be sent. Please try again, or email me at " + (C.email || "my email") + ".");
       })
       .then(function () {
         sending = false;
         f.classList.remove("is-sending");
-        if (btn) btn.removeAttribute("aria-busy");
+        if (btn) { btn.removeAttribute("aria-busy"); btn.disabled = false; }
       });
   }
   // Capture phase, so Framer's own submit handler never runs.
