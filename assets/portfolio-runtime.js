@@ -89,9 +89,11 @@
     if (!(v in reverseMap)) reverseMap[v] = k;
   });
   var ctx = document.createElement("canvas").getContext("2d");
+  // The text may be a <p> or a heading (the About hero "Abeeha" is an <h1>).
+  var FIT_TEXT = "p, h1, h2, h3, h4, h5, h6";
 
   function fitSvg(svg) {
-    var p = svg.querySelector("p");
+    var p = svg.querySelector(FIT_TEXT);
     var orig = svg.__pfOrig;
     var vb = svg.getAttribute("viewBox");
     if (!p || !orig || !vb) return;
@@ -100,15 +102,23 @@
     var cs = getComputedStyle(p);
     ctx.font = cs.fontStyle + " " + cs.fontWeight + " 100px " + cs.fontFamily;
     var ratio = ctx.measureText(norm(p.textContent)).width / ctx.measureText(orig).width;
-    var nvb = ratio > 1.001
-      ? [parts[0], parts[1], +(parts[2] * ratio).toFixed(2), parts[3]].join(" ")
+    // Also measure the rendered text itself (letter-spacing and the real
+    // glyphs included; offsetWidth ignores the SVG's scaling), so the last
+    // letter is never clipped.
+    var prevW = p.style.width;
+    p.style.width = "max-content";
+    var natural = p.offsetWidth;
+    p.style.width = prevW;
+    var w = Math.max(parts[2] * ratio, natural ? natural + 2 : 0);
+    var nvb = w > parts[2] * 1.001
+      ? [parts[0], parts[1], +w.toFixed(2), parts[3]].join(" ")
       : svg.__pfBase;
     svg.__pfVb = nvb;
     if (vb !== nvb) svg.setAttribute("viewBox", nvb);
   }
 
   function trackFitSvg(svg) {
-    var p = svg.querySelector("p");
+    var p = svg.querySelector(FIT_TEXT);
     if (!p) return;
     var t = norm(p.textContent);
     if (t in textMap) svg.__pfOrig = t;           // will be replaced below
