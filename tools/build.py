@@ -134,10 +134,14 @@ def replace_meta(s, page):
 
 def remove_elements(s, classes):
     """Remove whole <div class="CLASS ..."> elements (with their content), e.g.
-    the hidden template testimonials, so they are not in the page source."""
+    the hidden template testimonials, so they are not in the page source.
+    A name starting with "#" removes <div id="NAME"> instead."""
     for cls in classes:
         while True:
-            m = re.search(r'<div class="' + re.escape(cls) + r'[" ]', s)
+            if cls.startswith("#"):
+                m = re.search(r'<div id="' + re.escape(cls[1:]) + r'"', s)
+            else:
+                m = re.search(r'<div class="' + re.escape(cls) + r'[" ]', s)
             if not m:
                 break
             i, depth = m.start(), 0

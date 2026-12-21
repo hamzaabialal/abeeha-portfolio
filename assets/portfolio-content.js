@@ -410,7 +410,7 @@ window.PORTFOLIO_CONTENT = {
   },
 
   "siteUrl": "https://abeehaaamir-v1.vercel.app",
-  "removeElements": ["framer-wzv16g"],
+  "removeElements": ["framer-wzv16g", "framer-1k2qkba", "#__framer-badge-container"],
 
   "contactForm": {
     "endpoint": "",
