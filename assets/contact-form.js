@@ -163,6 +163,10 @@
       var it = items();
       for (var i = 0; i < it.length; i++) if (it[i] === li && i !== active) mark(i);
     });
+    // The field sits inside a <label>: a click in the list would otherwise
+    // reach the label, which then opens the browser's own (blue) list.
+    box.addEventListener("click", function (e) { e.preventDefault(); });
+    list.addEventListener("mousedown", function (e) { e.preventDefault(); });
     list.addEventListener("click", function (e) {
       var li = e.target.closest(".pf-select__option");
       if (!li) return;
@@ -178,6 +182,7 @@
       select = sel;
       sel.addEventListener("mousedown", function (e) { e.preventDefault(); btn.focus(); open(); });
       sel.addEventListener("focus", function () { btn.focus(); });
+      sel.addEventListener("click", function (e) { e.preventDefault(); });
       sel.addEventListener("keydown", function (e) { e.preventDefault(); btn.focus(); open(); });
     }
     bind(select);
