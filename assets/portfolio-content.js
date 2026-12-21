@@ -11,6 +11,10 @@
  *           that were not links, e.g. "View all projects")
  * "scopedText": replace the text inside ONE element only (when the same
  *           template word is used elsewhere, e.g. "Web Design")
+ * "skillsExtra": skill bars added after the template's five on the About
+ *           page (name + level in %); the first five come from "text" /
+ *           "scopedText", their bar lengths from portfolio-overrides.css
+ * "toolLogos": logo shown on each of the six About "Tools" cards, in order
  * "colors": original template colour ->  ash grey colour
  * "colorOverrides": exact colour string -> replacement (used to raise faint
  *           text to WCAG AA contrast; applied before "colors")
@@ -113,24 +117,24 @@ window.PORTFOLIO_CONTENT = {
     "12": "10+",
     "Design awards": "Certifications",
     "Recognized for craft and impact.": "Courses and certifications completed.",
-    "The craft behind the work — the skills I sharpen every day and the tools I use to bring ideas to life.": "The skills I sharpen every day and the tools I use to bring ideas to life. (Placeholder: update the skills and levels to match your own.)",
-    "UI / UX Design": "HTML & CSS",
+    "The craft behind the work — the skills I sharpen every day and the tools I use to bring ideas to life.": "Combining AI-powered automation, intelligent workflows, and modern web technologies to build smarter solutions that simplify business processes and drive growth.",
+    "UI / UX Design": "AI Automation",
     "Brand Identity": "Backend Development",
-    "Prototyping": "JavaScript",
-    "User Research": "React",
-    "Framer Development": "Git & GitHub",
-    "Figma": "VS Code",
-    "Interface design": "Code editor",
-    "Framer": "GitHub",
-    "Websites": "Version control",
-    "Adobe CC": "Tailwind CSS",
-    "Visual design": "Styling",
-    "Notion": "Postman",
-    "Documentation": "API testing",
-    "Miro": "Trello",
-    "Workshops": "Task planning",
-    "Maze": "Chrome DevTools",
-    "User testing": "Debugging",
+    "Prototyping": "Make.com Automation",
+    "User Research": "AI Agents Development",
+    "Framer Development": "API Integration",
+    "Figma": "n8n",
+    "Interface design": "Workflow Automation",
+    "Framer": "Make.com",
+    "Websites": "Visual Automation",
+    "Adobe CC": "Zapier",
+    "Visual design": "App Integration",
+    "Notion": "OpenAI",
+    "Documentation": "AI Solutions",
+    "Miro": "Postman",
+    "Workshops": "API Testing",
+    "Maze": "GitHub",
+    "User testing": "Version Control",
     "2024 — Now": "2026 — Now",
     "Lead Product Designer": "AI Automation Developer",
     "Northwind Studio": "Company / Organization",
@@ -292,7 +296,25 @@ window.PORTFOLIO_CONTENT = {
     { "within": ".framer-s3dmae", "text": "React, Next.js, JavaScript, Make, n8n and AI tools." },
     { "within": ".framer-qboia6", "text": "Do you work with international clients?" },
     { "within": ".framer-1iq7fc1", "text": "Yes! I work remotely with clients worldwide." },
-    { "within": ".framer-9xhcbf", "text": "Ask a Question" }
+    { "within": ".framer-9xhcbf", "text": "Ask a Question" },
+    { "within": ".framer-1aj99cu", "text": "n8n Workflow Automation" },
+    { "within": ".framer-1iy3p41", "text": "95%" },
+    { "within": ".framer-cwo90s", "text": "90%" },
+    { "within": ".framer-3eu20h", "text": "90%" },
+    { "within": ".framer-14x945y", "text": "88%" }
+  ],
+  "skillsExtra": [
+    { "name": "Prompt Engineering", "level": 90 },
+    { "name": "Web Development", "level": 85 },
+    { "name": "JavaScript", "level": 80 }
+  ],
+  "toolLogos": [
+    { "src": "assets/images/tools/n8n.svg", "alt": "n8n logo" },
+    { "src": "assets/images/tools/make.svg", "alt": "Make.com logo" },
+    { "src": "assets/images/tools/zapier.svg", "alt": "Zapier logo" },
+    { "src": "assets/images/tools/openai.svg", "alt": "OpenAI logo" },
+    { "src": "assets/images/tools/postman.svg", "alt": "Postman logo" },
+    { "src": "assets/images/tools/github.svg", "alt": "GitHub logo" }
   ],
 
   "listExtra": { "within": ".framer-pgfxkk", "prefix": "•\u00a0\u00a0", "items": ["AI Workflow Automation", "AI Agents & Chatbots", "Make.com, n8n & Zapier", "API Integrations & Process Automation"] },

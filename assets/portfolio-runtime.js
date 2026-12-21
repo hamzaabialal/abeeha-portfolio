@@ -28,6 +28,8 @@
       return;
     }
     if (p && p.nodeName === "SCRIPT") return;
+    // Added copies (extra skill bars) carry their own text.
+    if (p && p.closest && p.closest("[data-pf-skill]")) return;
     // Scoped replacements: text inside one specific element only.
     if (p && p.closest) {
       for (var si = 0; si < scoped.length; si++) {
@@ -331,10 +333,10 @@
   var extraTimer = null;
   function queueExtra() {
     if (extraTimer) return;
-    extraTimer = setTimeout(function () { extraTimer = null; ensureExtra(); ensureServices(); ensureStory(); ensureList(); }, 50);
+    extraTimer = setTimeout(function () { extraTimer = null; ensureExtra(); ensureServices(); ensureStory(); ensureList(); ensureSkills(); }, 50);
   }
   // Wait for Framer's hydration, so React never sees a node it did not render.
-  var startExtra = function () { setTimeout(function () { extraReady = true; ensureExtra(); ensureServices(); ensureStory(); ensureList(); }, 400); };
+  var startExtra = function () { setTimeout(function () { extraReady = true; ensureExtra(); ensureServices(); ensureStory(); ensureList(); ensureSkills(); }, 400); };
   if (document.readyState === "complete") startExtra();
   else window.addEventListener("load", startExtra);
 
@@ -422,6 +424,57 @@
     src.parentNode.insertBefore(el, src.nextSibling);
   }
 
+  // About page · "Skills & Tools": the template has five skill bars; add the
+  // extra ones (copies of the last bar, so they get its styling) and put a
+  // logo on each of the six tool cards. Styling in portfolio-overrides.css.
+  var SKILLS = C.skillsExtra || [];
+  var LOGOS = C.toolLogos || [];
+  function skillBars() { return document.querySelectorAll('[data-framer-name="Skill Bars"]'); }
+  function toolCards() { return document.querySelectorAll('[data-framer-name="Tools"] > [data-framer-name="Tool"]'); }
+  function skillsMissing() {
+    var bars = skillBars(), tools = toolCards();
+    for (var i = 0; i < bars.length; i++) if (SKILLS.length && !bars[i].querySelector("[data-pf-skill]")) return true;
+    for (var j = 0; j < tools.length && j < LOGOS.length; j++) if (!tools[j].querySelector(".pf-tool-logo")) return true;
+    return false;
+  }
+  function ensureSkills() {
+    [].forEach.call(skillBars(), function (box) {
+      if (!SKILLS.length || box.querySelector("[data-pf-skill]")) return;
+      var rows = box.querySelectorAll(':scope > [data-framer-name="Skill"]');
+      var src = rows[rows.length - 1];
+      if (!src) return;
+      var prev = src;
+      SKILLS.forEach(function (sk) {
+        var el = src.cloneNode(true);
+        el.setAttribute("data-pf-skill", "");
+        el.removeAttribute("data-framer-appear-id");
+        [el].concat([].slice.call(el.querySelectorAll("[style]"))).forEach(function (n) {
+          n.style.opacity = ""; n.style.transform = ""; n.style.willChange = "";
+        });
+        var name = el.querySelector('[data-framer-name="Skill Name"] p');
+        var pct = el.querySelector('[data-framer-name="Percent"] p');
+        var bar = el.querySelector('[data-framer-name="Bar"]');
+        if (name) name.textContent = sk.name;
+        if (pct) pct.textContent = sk.level + "%";
+        if (bar) bar.style.setProperty("width", sk.level + "%", "important");
+        prev.parentNode.insertBefore(el, prev.nextSibling);
+        prev = el;
+      });
+    });
+    [].forEach.call(toolCards(), function (card, i) {
+      var L = LOGOS[i];
+      if (!L || card.querySelector(".pf-tool-logo")) return;
+      card.classList.add("pf-tool-card");
+      var s = document.createElement("span");
+      s.className = "pf-tool-logo";
+      var img = document.createElement("img");
+      img.src = L.src; img.alt = L.alt || ""; img.width = 40; img.height = 40;
+      img.loading = "lazy"; img.decoding = "async";
+      s.appendChild(img);
+      card.insertBefore(s, card.firstChild);
+    });
+  }
+
   function svcGrid() { return document.querySelector('[data-framer-name="Services Grid"]'); }
   function servicesMissing() {
     var g = svcGrid();
@@ -458,7 +511,7 @@
       } catch (err) {}
     }
     try {
-      if (extraReady && ((EXTRA.length && extraMissing()) || servicesMissing() || storyMissing() || listMissing())) queueExtra();
+      if (extraReady && ((EXTRA.length && extraMissing()) || servicesMissing() || storyMissing() || listMissing() || skillsMissing())) queueExtra();
     } catch (err) {}
   }).observe(document.documentElement, {
     subtree: true,
