@@ -37,12 +37,24 @@
     return out;
   }
 
-  function ensureNativeOption(select, value) {
+  // Add an extra service to the hidden native list too (before "Something
+  // else"), so the form's own value always matches the choice.
+  function ensureNativeOption(select, value, label) {
     for (var i = 0; i < select.options.length; i++) if (select.options[i].value === value) return;
     var o = document.createElement("option");
     o.value = value;
-    o.textContent = value;
-    select.appendChild(o);
+    o.textContent = label || value;
+    var before = null;
+    for (var j = 0; j < select.options.length; j++) if (/something else/i.test(select.options[j].textContent)) before = select.options[j];
+    select.insertBefore(o, before);
+  }
+
+  // Keep the browser's own list out of reach: Framer re-renders the field
+  // and can drop the classes and attributes set here, so they are re-applied.
+  function hideNative(wrap, select) {
+    wrap.classList.add("pf-select-wrap");
+    select.setAttribute("tabindex", "-1");
+    select.setAttribute("aria-hidden", "true");
   }
 
   var CHEVRON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -50,7 +62,9 @@
 
   function buildSelect(select) {
     var wrap = select.parentElement;
-    if (!wrap || wrap.querySelector(".pf-select")) return;
+    if (!wrap) return;
+    var existing = wrap.querySelector(".pf-select");
+    if (existing) { hideNative(wrap, select); if (existing._pfBind) existing._pfBind(select); return; }
     var opts = options(select);
     var id = "pf-select-list-" + (++uid);
     var box = document.createElement("div");
@@ -80,9 +94,7 @@
     box.appendChild(btn);
     box.appendChild(list);
     wrap.appendChild(box);
-    wrap.classList.add("pf-select-wrap");
-    select.setAttribute("tabindex", "-1");
-    select.setAttribute("aria-hidden", "true");
+    hideNative(wrap, select);
 
     var placeholder = (opts[0] && opts[0].placeholder) ? opts[0].label : "Select a service…";
     var active = -1;
@@ -90,7 +102,9 @@
     function show() {
       var v = box.getAttribute("data-value") || "";
       var label = btn.querySelector(".pf-select__value");
-      label.textContent = v || placeholder;
+      var text = "";
+      for (var o = 0; o < opts.length; o++) if (!opts[o].placeholder && opts[o].value === v) text = opts[o].label;
+      label.textContent = text || placeholder;
       box.classList.toggle("is-empty", !v);
       var it = items();
       for (var i = 0; i < it.length; i++) {
@@ -124,7 +138,7 @@
       if (!it[i]) return;
       var v = it[i].getAttribute("data-value");
       box.setAttribute("data-value", v);
-      ensureNativeOption(select, v);
+      ensureNativeOption(select, v, it[i].textContent);
       try { select.value = v; } catch (e) {}
       box.classList.remove("is-invalid");
       show();
@@ -156,6 +170,18 @@
       for (var i = 0; i < it.length; i++) if (it[i] === li) choose(i);
     });
     document.addEventListener("click", function (e) { if (!box.contains(e.target)) close(); });
+    // If the native select is ever clicked or focused (e.g. through its
+    // label), open this list instead of the browser's blue one.
+    function bind(sel) {
+      if (sel._pfBound) return;
+      sel._pfBound = true;
+      select = sel;
+      sel.addEventListener("mousedown", function (e) { e.preventDefault(); btn.focus(); open(); });
+      sel.addEventListener("focus", function () { btn.focus(); });
+      sel.addEventListener("keydown", function (e) { e.preventDefault(); btn.focus(); open(); });
+    }
+    bind(select);
+    box._pfBind = bind;
     // Keep a choice made before Framer re-rendered the form.
     if (select.value && !select.options[select.selectedIndex].disabled) box.setAttribute("data-value", select.value);
     show();

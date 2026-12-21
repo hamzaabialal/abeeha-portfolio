@@ -599,8 +599,10 @@
 
 /* Contact form: "What do you need?" list in the site's colours (contact-form.js
    draws it; the browser's own list highlighted options in blue). */
-.pf-select-wrap { position: relative !important; overflow: visible !important; }
-.pf-select-wrap > select { opacity: 0 !important; pointer-events: none !important; }
+.pf-select-wrap,
+.framer-form-select-wrapper:has(> .pf-select) { position: relative !important; overflow: visible !important; }
+.pf-select-wrap > select,
+.framer-form-select-wrapper:has(> .pf-select) > select { opacity: 0 !important; pointer-events: none !important; }
 .pf-select { position: absolute; inset: 0; z-index: 5; font-family: "Poppins", sans-serif; }
 .pf-select__button {
   all: unset; box-sizing: border-box; cursor: pointer;
