@@ -1,0 +1,70 @@
+{
+  "_comment": "Read by tools/build.py: share-preview settings and structured data (JSON-LD) for every page. Only facts that are already on the website belong here. lastmod is the sitemap date: change it when page content changes. Not deployed (.vercelignore).",
+  "lastmod": "2026-12-31",
+  "siteName": "Abeeha Aamir",
+  "locale": "en_US",
+  "shareImage": {
+    "path": "assets/images/abeeha-aamir-og.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Abeeha Aamir — AI Automation & Full Stack Developer"
+  },
+  "person": {
+    "name": "Abeeha Aamir",
+    "jobTitle": ["AI Automation Developer", "Full Stack Developer"],
+    "description": "AI automation and full stack developer building websites, web apps, custom CRMs, client portals and n8n, Make.com and Zapier automations for businesses.",
+    "image": "assets/images/abeeha-photo.jpg",
+    "email": "abeehaaamirr@gmail.com",
+    "telephone": "+923298891430",
+    "addressLocality": "Bahawalpur",
+    "addressCountry": "PK",
+    "sameAs": [
+      "https://github.com/abeehaaamirr",
+      "https://www.linkedin.com/in/abeeha-aamir-/"
+    ],
+    "knowsAbout": [
+      "AI automation",
+      "Business process automation",
+      "n8n",
+      "Make.com",
+      "Zapier",
+      "OpenAI",
+      "AI agents",
+      "Full stack web development",
+      "Website development",
+      "Frontend development",
+      "Backend development",
+      "API integration",
+      "Custom CRM development",
+      "React",
+      "Supabase"
+    ]
+  },
+  "service": {
+    "name": "Abeeha Aamir — Web Development & AI Automation",
+    "description": "Website development, full-stack web applications, API integrations and AI-powered business automation with n8n, Make.com and Zapier. Remote work with clients worldwide.",
+    "areaServed": "Worldwide",
+    "offers": [
+      "Frontend Development",
+      "Backend Development",
+      "Full-Stack Web Applications",
+      "API Integration",
+      "Website Development",
+      "Maintenance & Optimization",
+      "AI Automation"
+    ]
+  },
+  "pages": {
+    "index.html": { "type": "WebPage", "crumb": null },
+    "about.html": { "type": "ProfilePage", "crumb": "About" },
+    "services.html": { "type": "WebPage", "crumb": "Services", "service": true },
+    "contact.html": { "type": "ContactPage", "crumb": "Contact" },
+    "projects/index.html": { "type": "CollectionPage", "crumb": "Projects" },
+    "projects/hostyo-custom-crm-owner-portal/index.html": { "crumb": "Hostyo – Custom CRM & Owner Portal" },
+    "projects/brioform-athlete-development-platform/index.html": { "crumb": "BrioForm – The Athlete Standard" },
+    "projects/maitr-iso-workforce-management-app/index.html": { "crumb": "MAÎTR-ISO – Workforce Management App" },
+    "projects/n8n-payout-accounting-automation/index.html": { "crumb": "n8n Payout & Accounting Automation" },
+    "projects/make-real-estate-automation/index.html": { "crumb": "Make.com Real Estate Automation" },
+    "projects/zapier-lead-outreach-automation/index.html": { "crumb": "Zapier Lead Outreach Automation" }
+  }
+}

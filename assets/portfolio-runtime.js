@@ -60,6 +60,28 @@
   var imgRe = new RegExp(imgSrc, "g");
   var imgOne = new RegExp(imgSrc);
 
+  // Framer creates its images with the TEMPLATE photo first, so the browser
+  // downloaded those files before they were swapped. Put our image in before
+  // the request starts, and load everything below the top photo lazily.
+  var priority = C.priorityImages || [];
+  var nativeSet = Element.prototype.setAttribute;
+  HTMLImageElement.prototype.setAttribute = function (name, value) {
+    var n = String(name).toLowerCase();
+    var v = String(value);
+    if ((n === "src" || n === "srcset") && v.indexOf("framerusercontent.com/images/") !== -1) {
+      var first = priority.some(function (id) { return v.indexOf(id) !== -1; });
+      if (first) nativeSet.call(this, "fetchpriority", "high");
+      else if (!this.hasAttribute("loading")) nativeSet.call(this, "loading", "lazy");
+      var m = imgOne.exec(v);
+      if (m && n === "srcset") return;
+      if (m) {
+        if (C.alts && C.alts[m[1]]) nativeSet.call(this, "alt", C.alts[m[1]]);
+        value = C.images[m[1]];
+      }
+    }
+    nativeSet.call(this, name, value);
+  };
+
   // Exact colour strings to replace before recolouring, e.g. a faint
   // "rgba(255, 255, 255, 0.7)" raised to meet WCAG AA contrast.
   // Keys/values are written like "rgba(255, 255, 255, 0.7)"; matching ignores
@@ -94,6 +116,13 @@
   // The text may be a <p> or a heading (the About hero "Abeeha" is an <h1>).
   var FIT_TEXT = "p, h1, h2, h3, h4, h5, h6";
 
+  // The heading's own words, without the screen-reader suffix (h1Suffix).
+  function shownText(p) {
+    var extra = p.querySelector(".pf-sr-only");
+    var t = p.textContent;
+    return norm(extra ? t.slice(0, t.length - extra.textContent.length) : t);
+  }
+
   function fitSvg(svg) {
     var p = svg.querySelector(FIT_TEXT);
     var orig = svg.__pfOrig;
@@ -103,7 +132,7 @@
     var parts = svg.__pfBase.split(/[\s,]+/).map(Number);
     var cs = getComputedStyle(p);
     ctx.font = cs.fontStyle + " " + cs.fontWeight + " 100px " + cs.fontFamily;
-    var ratio = ctx.measureText(norm(p.textContent)).width / ctx.measureText(orig).width;
+    var ratio = ctx.measureText(shownText(p)).width / ctx.measureText(orig).width;
     // Also measure the rendered text itself (letter-spacing and the real
     // glyphs included; offsetWidth ignores the SVG's scaling), so the last
     // letter is never clipped.
@@ -122,12 +151,56 @@
   function trackFitSvg(svg) {
     var p = svg.querySelector(FIT_TEXT);
     if (!p) return;
-    var t = norm(p.textContent);
+    var t = shownText(p);
     if (t in textMap) svg.__pfOrig = t;           // will be replaced below
     else if (t in reverseMap) svg.__pfOrig = reverseMap[t]; // already replaced
     if (svg.__pfOrig) {
       (window.queueMicrotask || setTimeout)(function () { fitSvg(svg); });
     }
+  }
+
+  // ---- headings ------------------------------------------------------------
+  // Only attributes are added, so Framer's own elements stay as they are.
+  var headings = [];
+  Object.keys(C.headings || {}).forEach(function (level) {
+    headings.push({
+      level: level,
+      selector: C.headings[level].map(function (n) {
+        return n.charAt(0) === "." ? n : '[data-framer-name="' + n + '"]';
+      }).join(",")
+    });
+  });
+  function fixHeading(el) {
+    for (var i = 0; i < headings.length; i++) {
+      if (!el.matches(headings[i].selector) || el.querySelector("h1")) continue;
+      if (el.getAttribute("aria-level") !== headings[i].level) {
+        el.setAttribute("role", "heading");
+        el.setAttribute("aria-level", headings[i].level);
+      }
+      return;
+    }
+  }
+  // "PORTFOLIO" + " — Abeeha Aamir, ..." for screen readers (see h1Suffix).
+  function fixH1(h1) {
+    var meta = pageMeta();
+    if (!meta || !meta.h1Suffix || !h1.textContent.trim() || h1.querySelector(".pf-sr-only")) return;
+    var s = document.createElement("span");
+    s.className = "pf-sr-only";
+    s.textContent = meta.h1Suffix;
+    h1.appendChild(s);
+  }
+  // A real link over an element that Framer drew as a plain box.
+  function addAnchor(el, link) {
+    if (el.querySelector(":scope > .pf-link")) return;
+    var a = document.createElement("a");
+    a.className = "pf-link";
+    a.href = /^https?:/.test(link.href) ? link.href : "/" + link.href;
+    var s = document.createElement("span");
+    s.className = "pf-sr-only";
+    s.textContent = link.anchor;
+    a.appendChild(s);
+    el.setAttribute("data-pf-link", "");
+    el.appendChild(a);
   }
 
   // ---- elements ----------------------------------------------------------
@@ -165,12 +238,15 @@
         }
       }
     }
+    if (el.matches) fixHeading(el);
+    if (el.nodeName === "H1") fixH1(el);
     if (links.length && el.matches) {
       // Inside the cloned Project 04 card only its own link applies.
       var inExtra = el.closest && el.closest(".pf-extra-project");
       for (var i = 0; i < links.length; i++) {
         if (inExtra && links[i].selector.indexOf("#" + inExtra.id + " ") !== 0) continue;
         if (el.matches(links[i].selector)) {
+          if (links[i].anchor) { addAnchor(el, links[i]); continue; }
           if (el.getAttribute("role") !== "link") el.setAttribute("role", "link");
           if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
           // Image-only links need an accessible name.
@@ -358,7 +434,7 @@
   var SVC_07 = {
     title: "AI Automation Expert",
     text: "Automating your business with smart AI solutions using tools like n8n, Make and Zapier. From workflows to AI agents — I help you save time and work smarter.",
-    href: "projects/"
+    href: "projects"
   };
   function svcIcon(i) {
     var s = document.createElement("span");
@@ -568,11 +644,14 @@
   }
 
   // Framer can also reset the document title during client-side navigation.
-  function setTitle() {
-    if (!C.pages) return;
+  function pageMeta() {
+    if (!C.pages) return null;
     var page = location.pathname.split("/").pop() || "index.html";
     if (!/\.html$/.test(page)) page += ".html";
-    var meta = C.pages[page] || C.pages["index.html"];
+    return C.pages[page] || C.pages["index.html"];
+  }
+  function setTitle() {
+    var meta = pageMeta();
     if (meta && meta.title && document.title !== meta.title) document.title = meta.title;
   }
   setTitle();

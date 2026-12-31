@@ -9,6 +9,12 @@
  * "alts":   original Framer image id ->  descriptive alt text (SEO/accessibility)
  * "links":  CSS selector -> page to open on click (for template elements
  *           that were not links, e.g. "View all projects")
+ *           "anchor" adds a real <a> (with that text for screen readers) over
+ *           the element, so search engines can follow it too
+ * "headings": elements announced as level 2 / 3 headings, by layer name or
+ *           ".class" (the template draws its section titles as plain text)
+ * "priorityImages": the big photo at the top of each page; it loads first,
+ *           every other image loads when it is scrolled near
  * "scopedText": replace the text inside ONE element only (when the same
  *           template word is used elsewhere, e.g. "Web Design")
  * "skillsExtra": skill bars added after the template's five on the About
@@ -18,7 +24,10 @@
  * "colors": original template colour ->  ash grey colour
  * "colorOverrides": exact colour string -> replacement (used to raise faint
  *           text to WCAG AA contrast; applied before "colors")
- * "pages":  <title> and meta description for each page
+ * "pages":  <title> and meta description for each page; "h1Suffix" is extra
+ *          text for search engines and screen readers, added inside the big
+ *          page heading but not shown (e.g. "PORTFOLIO — Abeeha Aamir, ...").
+ *          Structured data and share-preview settings: tools/seo.json.
  *
  * After editing, run:   python tools/build.py
  * (this rewrites index/about/services/contact.html from framer-source/).
@@ -40,7 +49,7 @@ window.PORTFOLIO_CONTENT = {
     "JOANNE": "Abeeha",
     "ALEXANDER": "Aamir",
 
-    "I am a creative strategist and product designer with 6+ years of experience helping brands turn ideas into clear, beautiful and useful digital experiences. I blend research, strategy and visual craft to design products people love to use.": "I am a developer who enjoys turning ideas into clean, reliable and user-friendly digital products. I care about readable code, responsive interfaces and thoughtful problem-solving, and I am always learning new tools to build things people love to use.",
+    "I am a creative strategist and product designer with 6+ years of experience helping brands turn ideas into clear, beautiful and useful digital experiences. I blend research, strategy and visual craft to design products people love to use.": "I am an AI automation and full stack developer who enjoys turning ideas into clean, reliable and user-friendly digital products. I care about readable code, responsive interfaces and thoughtful problem-solving, and I am always learning new tools to build things people love to use.",
     "• Product Design": "•  Frontend Development",
     "• Branding & Visual Identity": "•  Backend Development & APIs",
     "• Design Systems": "•  Responsive Web Design",
@@ -152,7 +161,7 @@ window.PORTFOLIO_CONTENT = {
     "Terra Agency": "University / Self-taught",
     "Supported research, wireframes and visual design for web projects.": "Began exploring programming and web technologies, learning the fundamentals of coding and developing a passion for turning creative ideas into functional digital experiences.",
 
-    "Strategy, design and digital craft for brands that want to stand out — from first idea to final pixel.": "Clean code, thoughtful interfaces and reliable development for products that need to work well — from first idea to final deploy.",
+    "Strategy, design and digital craft for brands that want to stand out — from first idea to final pixel.": "Web development, thoughtful interfaces and AI automation for products that need to work well — from first idea to final deploy.",
     "Six ways I can help your brand look sharper, work better and connect with the people it serves.": "Turning ideas into smart digital solutions — with code and AI.",
     "Product Design": "Frontend Development",
     "End-to-end design for web and mobile products, from user flows and wireframes to polished, testable interfaces.": "Building modern, responsive and user-friendly interfaces that deliver seamless experiences across all devices.",
@@ -219,13 +228,13 @@ window.PORTFOLIO_CONTENT = {
     "1N4dQyPfSDSTtXwyuwMLiL3paQ": "assets/images/abeeha-portrait-medium-mirror.webp",
     "ee5a8VlAumEXYx1v5IHKEHlakU": "assets/images/abeeha-portrait-close-mirror.webp",
     "9z652MG2hXI4KzHMNgZD7MW74L0": "assets/images/abeeha-portrait-mirror.webp",
-    "6VpdKCB62meIuEpzD9sJfmeFGA": "assets/images/abeeha-bw-close.jpg",
-    "Xc0tjYQZes2PBNvj3inOzDz4C8": "assets/images/abeeha-studio-landscape-close.jpg",
-    "UBNd5jlUG1wEmylSJ7wznbFW7g": "assets/images/abeeha-studio-landscape-mirror.jpg",
-    "mbeZK7UZB9pgPhcv23zBzRfD5Q": "assets/images/abeeha-studio-landscape.jpg",
-    "lBLed6OE6HLaGxjfY94L5fw3o": "assets/images/abeeha-studio-portrait-close.jpg",
+    "6VpdKCB62meIuEpzD9sJfmeFGA": "assets/images/abeeha-bw-close.webp",
+    "Xc0tjYQZes2PBNvj3inOzDz4C8": "assets/images/abeeha-studio-landscape-close.webp",
+    "UBNd5jlUG1wEmylSJ7wznbFW7g": "assets/images/abeeha-studio-landscape-mirror.webp",
+    "mbeZK7UZB9pgPhcv23zBzRfD5Q": "assets/images/abeeha-studio-landscape.webp",
+    "lBLed6OE6HLaGxjfY94L5fw3o": "assets/images/abeeha-studio-portrait-close.webp",
     "lIcwejW3yqSSyK2KSRWlGPlCA": "assets/images/favicon.png",
-    "CQDa03bLnPipJjzynmItyX0Tfc": "assets/images/abeeha-photo.jpg",
+    "CQDa03bLnPipJjzynmItyX0Tfc": "assets/images/abeeha-photo.webp",
 
     "WBNEBM5pnUK5j0UsSN7OyK3qg": "assets/images/projects/hostyo/hostyo-owner-portal-dashboard.webp",
     "WYaxc1xQmwcIs4SmVoxC27Lfhw": "assets/images/projects/hostyo/hostyo-owner-portal-dashboard.webp",
@@ -242,6 +251,17 @@ window.PORTFOLIO_CONTENT = {
     "ZLYN3NiRxi5Mkp7TmZRbrUEHQVU": "assets/images/projects/maitr-iso/maitr-iso-gps-punch-in.webp",
     "HrrUNcB75FqF0AQuhWehZhtig": "assets/images/projects/maitr-iso/maitr-iso-job-sites-geofencing.webp",
     "HpBH7OvhnsTGlH45W1gxJpPc": "assets/images/projects/maitr-iso/maitr-iso-job-sites-geofencing.webp"
+  },
+
+  "priorityImages": ["qwDvSo0wyH4CBjsPBRbzgFhz9fw", "VdvtmjCwdrHBZJznP2uG4jNrQY", "Xc0tjYQZes2PBNvj3inOzDz4C8", "UBNd5jlUG1wEmylSJ7wznbFW7g", "mbeZK7UZB9pgPhcv23zBzRfD5Q"],
+
+  "headings": {
+    "2": ["Title"],
+    "3": ["Service Title", "Plan Name", "Q",
+          ".framer-1s54xgg", ".framer-xx69c7", ".framer-bh896d",
+          ".framer-18jp8ya", ".framer-hr4i5r", ".framer-zj5rpr", ".framer-153w9yr",
+          ".framer-ev4xq3", ".framer-j7x32y", ".framer-trf8yb", ".framer-18ef2qv",
+          ".framer-pku8mp", ".framer-fztt2a", ".framer-10stu2x"]
   },
 
   "alts": {
@@ -265,10 +285,10 @@ window.PORTFOLIO_CONTENT = {
     "ee5a8VlAumEXYx1v5IHKEHlakU": "Portrait of Abeeha Aamir",
     "9z652MG2hXI4KzHMNgZD7MW74L0": "Portrait of Abeeha Aamir",
     "6VpdKCB62meIuEpzD9sJfmeFGA": "Black and white portrait of Abeeha Aamir",
-    "Xc0tjYQZes2PBNvj3inOzDz4C8": "Abeeha Aamir",
-    "UBNd5jlUG1wEmylSJ7wznbFW7g": "Abeeha Aamir",
-    "mbeZK7UZB9pgPhcv23zBzRfD5Q": "Abeeha Aamir",
-    "lBLed6OE6HLaGxjfY94L5fw3o": "Abeeha Aamir",
+    "Xc0tjYQZes2PBNvj3inOzDz4C8": "Abeeha Aamir, AI Automation and Full Stack Developer",
+    "UBNd5jlUG1wEmylSJ7wznbFW7g": "Abeeha Aamir, AI Automation and Full Stack Developer",
+    "mbeZK7UZB9pgPhcv23zBzRfD5Q": "Abeeha Aamir, AI Automation and Full Stack Developer",
+    "lBLed6OE6HLaGxjfY94L5fw3o": "Abeeha Aamir, AI Automation and Full Stack Developer",
     "WYaxc1xQmwcIs4SmVoxC27Lfhw": "Hostyo Owner Portal dashboard",
     "H1lDnzxdlanaUHMcxUxPg3I9RYM": "Hostyo CRM and Admin Portal dashboard",
     "v6B9IVUkpvazguKsmRfC7hidjY": "BrioForm workbook content editor",
@@ -383,22 +403,22 @@ window.PORTFOLIO_CONTENT = {
     { "selector": ".framer-ly12b8", "href": "assets/Abeeha-Aamir-Resume.pdf", "label": "View Abeeha Aamir's CV (PDF, opens in a new tab)" },
     { "selector": ".framer-15xwglg, .framer-1tecrea, .framer-lhpl2v, .framer-a6fu5g, .framer-18ibp5k, .framer-skw540", "href": "mailto:abeehaaamirr@gmail.com", "label": "Email Abeeha: abeehaaamirr@gmail.com" },
     { "selector": ".framer-12a88nl, .framer-z95ee4, .framer-1y0xpjo, .framer-1btkmgk, .framer-g6m2p6", "href": "tel:+923298891430", "label": "Call Abeeha: +92 329 8891430" },
-    { "selector": ".framer-199atu3", "href": "https://github.com/abeehaaamirr", "label": "GitHub profile (opens in a new tab)" },
-    { "selector": ".framer-n7kpba", "href": "https://www.linkedin.com/in/abeeha-aamir-/", "label": "LinkedIn profile (opens in a new tab)" },
+    { "selector": ".framer-199atu3", "href": "https://github.com/abeehaaamirr", "anchor": "GitHub profile (opens in a new tab)" },
+    { "selector": ".framer-n7kpba", "href": "https://www.linkedin.com/in/abeeha-aamir-/", "anchor": "LinkedIn profile (opens in a new tab)" },
     { "selector": ".framer-1vallcp", "href": "https://www.google.com/maps/search/?api=1&query=Bahawalpur%2C%20Pakistan", "label": "Open Bahawalpur, Pakistan in Google Maps (opens in a new tab)" },
 
-    { "selector": "#pf-project-04 .framer-nerkb4", "href": "projects/n8n-payout-accounting-automation/", "label": "View project: n8n Automation – Payout & Accounting Workflows" },
-    { "selector": "#pf-project-05 .framer-nerkb4", "href": "projects/make-real-estate-automation/", "label": "View project: Make.com Automation – Real Estate Deal Pipelines & AI Research" },
-    { "selector": "#pf-project-06 .framer-nerkb4", "href": "projects/zapier-lead-outreach-automation/", "label": "View project: Zapier Automation – Lead Outreach & CRM Routing" },
-    { "selector": "#pf-svc-07 .pf-svc-wide__btn", "href": "projects/" },
-    { "selector": ".framer-q8xdzt", "href": "projects/" },
-    { "selector": ".framer-2b863c", "href": "projects/hostyo-custom-crm-owner-portal/" },
-    { "selector": ".framer-1q4fmzq", "href": "projects/hostyo-custom-crm-owner-portal/", "label": "View project: Hostyo – Custom CRM & Owner Portal" },
-    { "selector": ".framer-1ursfq3", "href": "projects/brioform-athlete-development-platform/" },
-    { "selector": ".framer-1c90wjp", "href": "projects/brioform-athlete-development-platform/", "label": "View project: BrioForm – The Athlete Standard" },
-    { "selector": ".framer-jo359c", "href": "projects/maitr-iso-workforce-management-app/" },
-    { "selector": ".framer-16uzqtl", "href": "projects/maitr-iso-workforce-management-app/", "label": "View project: MAÎTR-ISO – Workforce Management Web & Mobile App" },
-    { "selector": ".framer-1kh2pnn", "href": "projects/maitr-iso-workforce-management-app/", "label": "View project: MAÎTR-ISO – Workforce Management Web & Mobile App" },
+    { "selector": "#pf-project-04 .framer-nerkb4", "href": "projects/n8n-payout-accounting-automation", "label": "View project: n8n Automation – Payout & Accounting Workflows" },
+    { "selector": "#pf-project-05 .framer-nerkb4", "href": "projects/make-real-estate-automation", "label": "View project: Make.com Automation – Real Estate Deal Pipelines & AI Research" },
+    { "selector": "#pf-project-06 .framer-nerkb4", "href": "projects/zapier-lead-outreach-automation", "label": "View project: Zapier Automation – Lead Outreach & CRM Routing" },
+    { "selector": "#pf-svc-07 .pf-svc-wide__btn", "href": "projects" },
+    { "selector": ".framer-q8xdzt", "href": "projects", "anchor": "View all projects by Abeeha Aamir" },
+    { "selector": ".framer-2b863c", "href": "projects/hostyo-custom-crm-owner-portal", "anchor": "View project: Hostyo – Custom CRM & Owner Portal" },
+    { "selector": ".framer-1q4fmzq", "href": "projects/hostyo-custom-crm-owner-portal", "label": "View project: Hostyo – Custom CRM & Owner Portal" },
+    { "selector": ".framer-1ursfq3", "href": "projects/brioform-athlete-development-platform", "anchor": "View project: BrioForm – The Athlete Standard" },
+    { "selector": ".framer-1c90wjp", "href": "projects/brioform-athlete-development-platform", "label": "View project: BrioForm – The Athlete Standard" },
+    { "selector": ".framer-jo359c", "href": "projects/maitr-iso-workforce-management-app", "anchor": "View project: MAÎTR-ISO – Workforce Management Web & Mobile App" },
+    { "selector": ".framer-16uzqtl", "href": "projects/maitr-iso-workforce-management-app", "label": "View project: MAÎTR-ISO – Workforce Management Web & Mobile App" },
+    { "selector": ".framer-1kh2pnn", "href": "projects/maitr-iso-workforce-management-app", "label": "View project: MAÎTR-ISO – Workforce Management Web & Mobile App" },
 
     { "selector": ".framer-bhx0qq", "href": "contact.html" },
     { "selector": ".framer-gbudbv", "href": "contact.html" },
@@ -406,12 +426,12 @@ window.PORTFOLIO_CONTENT = {
     { "selector": ".framer-obj9e", "href": "contact.html" },
     { "selector": ".framer-1a0f18u", "href": "contact.html" },
     { "selector": ".framer-om3m7u", "href": "contact.html" },
-    { "selector": ".framer-1j2tlpc", "href": "projects/", "label": "Learn more: Frontend Development projects" },
-    { "selector": ".framer-12sb9r", "href": "projects/", "label": "Learn more: Backend Development projects" },
-    { "selector": ".framer-1v383ye", "href": "projects/", "label": "Learn more: Full-Stack Web App projects" },
-    { "selector": ".framer-lw09bk", "href": "projects/", "label": "Learn more: API Integration projects" },
-    { "selector": ".framer-16jpylm", "href": "projects/", "label": "Learn more: Website Development projects" },
-    { "selector": ".framer-1knuddf", "href": "projects/", "label": "Learn more: Maintenance & Optimization projects" }
+    { "selector": ".framer-1j2tlpc", "href": "projects", "label": "Learn more: Frontend Development projects" },
+    { "selector": ".framer-12sb9r", "href": "projects", "label": "Learn more: Backend Development projects" },
+    { "selector": ".framer-1v383ye", "href": "projects", "label": "Learn more: Full-Stack Web App projects" },
+    { "selector": ".framer-lw09bk", "href": "projects", "label": "Learn more: API Integration projects" },
+    { "selector": ".framer-16jpylm", "href": "projects", "label": "Learn more: Website Development projects" },
+    { "selector": ".framer-1knuddf", "href": "projects", "label": "Learn more: Maintenance & Optimization projects" }
   ],
 
   "colors": {
@@ -432,7 +452,7 @@ window.PORTFOLIO_CONTENT = {
   },
 
   "siteUrl": "https://abeehaaamir-v1.vercel.app",
-  "removeElements": ["framer-wzv16g", "framer-1k2qkba", "#__framer-badge-container"],
+  "removeElements": ["framer-wzv16g", "framer-trv41i", "framer-lujurz", "framer-1fhy9na", "framer-vnwtwj", "framer-19hw81p", "framer-1k2qkba", "#__framer-badge-container"],
 
   "contactForm": {
     "endpoint": "/api/contact",
@@ -442,20 +462,24 @@ window.PORTFOLIO_CONTENT = {
 
   "pages": {
     "index.html": {
-      "title": "Abeeha Aamir — Developer Portfolio",
-      "description": "Portfolio of Abeeha Aamir, a developer building clean, responsive and meaningful digital experiences."
+      "title": "Abeeha Aamir — AI Automation & Full Stack Developer",
+      "description": "Abeeha Aamir is an AI automation and full stack developer building websites, web apps, custom CRMs and n8n, Make.com and Zapier business automations.",
+      "h1Suffix": " — Abeeha Aamir, AI Automation & Full Stack Developer"
     },
     "about.html": {
-      "title": "About Abeeha Aamir — Developer Portfolio",
-      "description": "Meet Abeeha Aamir: her story, skills, tools and journey as a developer."
+      "title": "About Abeeha Aamir — AI Automation & Full Stack Developer",
+      "description": "Meet Abeeha Aamir: her story, career and skills in AI automation, n8n, Make.com, Zapier, OpenAI and full stack web development.",
+      "h1Suffix": " Aamir — AI Automation & Full Stack Developer"
     },
     "services.html": {
-      "title": "Services — Abeeha Aamir | Web Development",
-      "description": "Frontend, backend and full-stack web development services by Abeeha Aamir. See the process, packages and FAQs."
+      "title": "Web Development & AI Automation Services | Abeeha Aamir",
+      "description": "Website development, full-stack web apps, API integrations and AI business automation services by Abeeha Aamir. See how I work and read the FAQs.",
+      "h1Suffix": ": Web Development & AI Automation"
     },
     "contact.html": {
-      "title": "Contact — Abeeha Aamir | Let's Work Together",
-      "description": "Have a project in mind? Send a message to Abeeha Aamir for web development and software projects."
+      "title": "Contact Abeeha Aamir — Web Development & AI Automation",
+      "description": "Have a project in mind? Send Abeeha Aamir a message about a website, web app or AI automation. Based in Bahawalpur, Pakistan, working with clients worldwide.",
+      "h1Suffix": " — Contact Abeeha Aamir"
     }
   }
 };

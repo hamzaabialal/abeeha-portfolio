@@ -670,3 +670,21 @@ form.is-sending [type="submit"]::after {
   border-radius: 12px; background: #f1f3f2; border: 1px solid #e3e7e4;
 }
 .pf-tool-logo img { width: 40px; height: 40px; display: block; }
+
+/* ---- Screen-reader text and real links (see portfolio-runtime.js) ---- */
+.pf-sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-pf-link] { position: relative; }
+.pf-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.pf-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* About page, Career Journey: the company line is hidden until the real
+   names are filled in ("Company / Organization" in portfolio-content.js).
+   To show it, delete this rule and the same three classes in "removeElements". */
+.framer-trv41i, .framer-lujurz, .framer-1fhy9na { display: none !important; }

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://abeehaaamir-v1.vercel.app/sitemap.xml

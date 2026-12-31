@@ -3,6 +3,16 @@
 (function () {
   "use strict";
 
+  // Links use the live addresses ("/about"). When previewing the files on
+  // this computer, point them at the .html files instead.
+  if (location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    var siteRoot = new URL("../", document.currentScript.src).href;
+    document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+      var path = a.getAttribute("href").slice(1);
+      a.href = siteRoot + (!path ? "index.html" : /^projects/.test(path) ? path + "/index.html" : path + ".html");
+    });
+  }
+
   // Mobile menu
   var nav = document.querySelector(".site-nav");
   var toggle = document.querySelector(".site-nav__toggle");
