@@ -1,4 +1,39 @@
 /*
+ * About page · "Course Instructor" section (HTML: "teaching" in
+ * portfolio-content.js, also in the built about.html). Framer's script throws
+ * the page's HTML away and draws it again, without this section. It is put
+ * back at that same moment, before the browser paints, and does not wait for
+ * the page to finish loading. Kept apart from the rest of this file so that
+ * nothing else going wrong can take the section down with it.
+ */
+(function () {
+  "use strict";
+  var T = (window.PORTFOLIO_CONTENT || {}).teaching;
+  if (!T || !window.MutationObserver) return;
+  function put() {
+    if (document.getElementById(T.id)) return;
+    var after = document.querySelector("." + T.after);
+    if (after) after.insertAdjacentHTML("afterend", T.html);
+  }
+  put();
+  new MutationObserver(put).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener("pageshow", put);
+
+  // A shared ".../about#pf-teaching" link: the page grows while it loads, so
+  // keep the section in view until it settles or the visitor scrolls.
+  if (location.hash !== "#" + T.id) return;
+  var done = false, tries = 0;
+  ["wheel", "touchstart", "mousedown", "keydown"].forEach(function (n) {
+    window.addEventListener(n, function () { done = true; }, { passive: true });
+  });
+  var timer = setInterval(function () {
+    var el = document.getElementById(T.id);
+    if (done || ++tries > 32) { clearInterval(timer); return; }
+    if (el && Math.abs(el.getBoundingClientRect().top - 70) > 12) el.scrollIntoView();
+  }, 250);
+})();
+
+/*
  * Keeps Abeeha's content, images and ash-grey colours on the page.
  *
  * The page is a Framer export: Framer's script (loaded from its CDN) hydrates
@@ -409,10 +444,10 @@
   var extraTimer = null;
   function queueExtra() {
     if (extraTimer) return;
-    extraTimer = setTimeout(function () { extraTimer = null; ensureExtra(); ensureServices(); ensureTeach(); ensureStory(); ensureList(); ensureSkills(); }, 50);
+    extraTimer = setTimeout(function () { extraTimer = null; ensureExtra(); ensureServices(); ensureStory(); ensureList(); ensureSkills(); }, 50);
   }
   // Wait for Framer's hydration, so React never sees a node it did not render.
-  var startExtra = function () { setTimeout(function () { extraReady = true; ensureExtra(); ensureServices(); ensureTeach(); ensureStory(); ensureList(); ensureSkills(); }, 400); };
+  var startExtra = function () { setTimeout(function () { extraReady = true; ensureExtra(); ensureServices(); ensureStory(); ensureList(); ensureSkills(); }, 400); };
   if (document.readyState === "complete") startExtra();
   else window.addEventListener("load", startExtra);
 
@@ -477,16 +512,6 @@
         box.appendChild(p);
       });
     });
-  }
-
-  // About page · "AI Automation Instructor" section, after the Journey section.
-  // Also in the built HTML (tools/build.py); put back when Framer re-renders.
-  var TEACH = C.teaching;
-  function teachMissing() {
-    return !!TEACH && !document.getElementById(TEACH.id) && !!document.querySelector("." + TEACH.after);
-  }
-  function ensureTeach() {
-    if (teachMissing()) document.querySelector("." + TEACH.after).insertAdjacentHTML("afterend", TEACH.html);
   }
 
   var STORY = C.storyExtra;
@@ -597,7 +622,7 @@
       } catch (err) {}
     }
     try {
-      if (extraReady && ((EXTRA.length && extraMissing()) || servicesMissing() || teachMissing() || storyMissing() || listMissing() || skillsMissing())) queueExtra();
+      if (extraReady && ((EXTRA.length && extraMissing()) || servicesMissing() || storyMissing() || listMissing() || skillsMissing())) queueExtra();
     } catch (err) {}
   }).observe(document.documentElement, {
     subtree: true,

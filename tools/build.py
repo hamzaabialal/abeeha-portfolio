@@ -167,7 +167,7 @@ BADGE_STUB = '<div id="__framer-badge-container" hidden><!--$?--><template></tem
 
 
 def add_teaching(s, item):
-    """Same as ensureTeach() in portfolio-runtime.js: the instructor section on
+    """Also kept in place by portfolio-runtime.js: the instructor section on
     the About page, right after the element with class item["after"]."""
     m = item and re.search(r'<div class="' + re.escape(item["after"]) + r'[" ]', s)
     if not m:
