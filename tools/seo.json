@@ -1,6 +1,6 @@
 {
   "_comment": "Read by tools/build.py: share-preview settings and structured data (JSON-LD) for every page. Only facts that are already on the website belong here. lastmod is the sitemap date: change it when page content changes. Not deployed (.vercelignore).",
-  "lastmod": "2026-12-31",
+  "lastmod": "2027-01-02",
   "siteName": "Abeeha Aamir",
   "locale": "en_US",
   "shareImage": {

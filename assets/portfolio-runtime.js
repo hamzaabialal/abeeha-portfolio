@@ -409,10 +409,10 @@
   var extraTimer = null;
   function queueExtra() {
     if (extraTimer) return;
-    extraTimer = setTimeout(function () { extraTimer = null; ensureExtra(); ensureServices(); ensureStory(); ensureList(); ensureSkills(); }, 50);
+    extraTimer = setTimeout(function () { extraTimer = null; ensureExtra(); ensureServices(); ensureTeach(); ensureStory(); ensureList(); ensureSkills(); }, 50);
   }
   // Wait for Framer's hydration, so React never sees a node it did not render.
-  var startExtra = function () { setTimeout(function () { extraReady = true; ensureExtra(); ensureServices(); ensureStory(); ensureList(); ensureSkills(); }, 400); };
+  var startExtra = function () { setTimeout(function () { extraReady = true; ensureExtra(); ensureServices(); ensureTeach(); ensureStory(); ensureList(); ensureSkills(); }, 400); };
   if (document.readyState === "complete") startExtra();
   else window.addEventListener("load", startExtra);
 
@@ -477,6 +477,16 @@
         box.appendChild(p);
       });
     });
+  }
+
+  // About page · "AI Automation Instructor" section, after the Journey section.
+  // Also in the built HTML (tools/build.py); put back when Framer re-renders.
+  var TEACH = C.teaching;
+  function teachMissing() {
+    return !!TEACH && !document.getElementById(TEACH.id) && !!document.querySelector("." + TEACH.after);
+  }
+  function ensureTeach() {
+    if (teachMissing()) document.querySelector("." + TEACH.after).insertAdjacentHTML("afterend", TEACH.html);
   }
 
   var STORY = C.storyExtra;
@@ -587,7 +597,7 @@
       } catch (err) {}
     }
     try {
-      if (extraReady && ((EXTRA.length && extraMissing()) || servicesMissing() || storyMissing() || listMissing() || skillsMissing())) queueExtra();
+      if (extraReady && ((EXTRA.length && extraMissing()) || servicesMissing() || teachMissing() || storyMissing() || listMissing() || skillsMissing())) queueExtra();
     } catch (err) {}
   }).observe(document.documentElement, {
     subtree: true,

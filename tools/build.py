@@ -166,6 +166,21 @@ def remove_elements(s, classes):
 BADGE_STUB = '<div id="__framer-badge-container" hidden><!--$?--><template></template><!--/$--></div>'
 
 
+def add_teaching(s, item):
+    """Same as ensureTeach() in portfolio-runtime.js: the instructor section on
+    the About page, right after the element with class item["after"]."""
+    m = item and re.search(r'<div class="' + re.escape(item["after"]) + r'[" ]', s)
+    if not m:
+        return s
+    depth = 0
+    for t in re.finditer(r"<(/?)div\b[^>]*>", s[m.start():]):
+        depth += -1 if t.group(1) else 1
+        if depth == 0:
+            end = m.start() + t.end()
+            return s[:end] + item["html"] + s[end:]
+    return s
+
+
 def absolute_urls(s, site, name):
     """Share previews (WhatsApp, LinkedIn...) and search engines need full
     addresses: the clean page URL and an absolute image URL."""
@@ -402,6 +417,7 @@ def main():
             s = s.replace('<div id="svg-templates"', BADGE_STUB + '<div id="svg-templates"', 1)
         s = add_headings(s, content["headings"])
         s = add_anchors(s, content["links"])
+        s = add_teaching(s, content.get("teaching"))
         s = seo_main(s, name, content["pages"][name], seo, site)
         s = s.replace("</head>", '<link rel="stylesheet" href="assets/portfolio-overrides.css"><link rel="stylesheet" href="assets/theme.css"><script src="assets/theme.js"></script></head>', 1)
         s = s.replace("</body>", RUNTIME_TAGS + "</body>", 1)

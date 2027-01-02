@@ -20,6 +20,8 @@
  * "skillsExtra": skill bars added after the template's five on the About
  *           page (name + level in %); the first five come from "text" /
  *           "scopedText", their bar lengths from portfolio-overrides.css
+ * "teaching": the "Course Instructor" section on the About page;
+ *           "html" is placed right after the element with class "after"
  * "toolLogos": logo shown on each of the six About "Tools" cards, in order
  * "colors": original template colour ->  ash grey colour
  * "colorOverrides": exact colour string -> replacement (used to raise faint
@@ -339,6 +341,8 @@ window.PORTFOLIO_CONTENT = {
 
   "listExtra": { "within": ".framer-pgfxkk", "prefix": "•\u00a0\u00a0", "items": ["AI Workflow Automation", "AI Agents & Chatbots", "Make.com, n8n & Zapier", "API Integrations & Process Automation"] },
   "storyExtra": { "after": ".framer-1hcgvwu", "id": "pf-story-3", "text": "For me, every project is an opportunity to learn, solve a problem and turn an idea into something meaningful." },
+
+  "teaching": { "after": "framer-y8sqvc", "id": "pf-teaching", "html": "<section id=\"pf-teaching\" class=\"pf-teach\" aria-labelledby=\"pf-teach-title\"><div class=\"pf-teach__card\"><div class=\"pf-teach__text\"><h2 id=\"pf-teach-title\" class=\"pf-teach__title\"><span class=\"pf-teach__script\">Course</span> <span class=\"pf-teach__big\">Instructor</span></h2><p class=\"pf-teach__lead\">I don’t just build AI automations, I teach them too.</p><p>I am an AI Automation instructor at Techticks in Bahawalpur, where I have conducted 3 batches of the AI Automation course. Teaching goes hand in hand with my development work: I train others in the same field I work in every day.</p><ul class=\"pf-teach__facts\"><li><strong>3</strong><span>Batches conducted</span></li><li><strong>Instructor</strong><span>AI Automation course</span></li><li><strong>Techticks</strong><span>Bahawalpur, Pakistan</span></li></ul></div><div class=\"pf-teach__photo\"><img src=\"assets/images/techticks-office.webp\" alt=\"Techticks office in Bahawalpur, where Abeeha Aamir teaches the AI Automation course\" width=\"900\" height=\"1600\" loading=\"lazy\" decoding=\"async\"></div></div></section>" },
 
   "extraProjectsOnHome": false,
   "extraProjects": [
