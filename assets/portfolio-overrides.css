@@ -717,3 +717,40 @@ form.is-sending [type="submit"]::after {
   .pf-teach__facts strong { height: auto; }
   .pf-teach__photo { min-height: 300px; }
 }
+
+/* ---- Small screens ----
+   The template's columns have fixed minimum widths (240-420px), wider than a
+   small phone, so text and photos ran off the right edge. They may now shrink
+   to the space there is; above 389px nothing changes. ---- */
+@media (max-width: 389px) {
+  #main .framer-1cozhu1, #main .framer-gqvzw3, #main .framer-jm9tqk, #main .framer-nsck25, #main .framer-rwg3x9, #main .framer-zf1ipm { min-width: min(100%, 240px) !important; }
+  #main .framer-100cym2, #main .framer-15g8ebp, #main .framer-17ii87, #main .framer-1e1622o, #main .framer-1fmkej3, #main .framer-1q658aj, #main .framer-1uk795b, #main .framer-1viw91l, #main .framer-1ytf7kx, #main .framer-96ktlb, #main .framer-fsaix1, #main .framer-h47jfg, #main .framer-n0mti2, #main .framer-n5bif8, #main .framer-qwc7z7, #main .framer-stdr22, #main .framer-tp19rs { min-width: min(100%, 260px) !important; }
+  #main .framer-11urn63, #main .framer-1xgu1nv, #main .framer-w5e3s0 { min-width: min(100%, 280px) !important; }
+  #main .framer-10afhir, #main .framer-16svokx, #main .framer-1awfa3g, #main .framer-1hwpya2, #main .framer-1ll8ggq, #main .framer-1o7fv0t, #main .framer-1p8kf43, #main .framer-1shx37g, #main .framer-3584vy, #main .framer-5u8upd, #main .framer-8qwbu5, #main .framer-9bv8u0, #main .framer-k5xlg7, #main .framer-ld69xq, #main .framer-nbf6ci, #main .framer-pjdue2, #main .framer-tgo8lw, #main .framer-tnhqdx, #main .framer-tunm66, #main .framer-yr8n1g, #main .framer-zlvp83 { min-width: min(100%, 300px) !important; }
+  #main .framer-143yhln, #main .framer-187vcac, #main .framer-1bevhma, #main .framer-1chftk0, #main .framer-1mcvos4, #main .framer-1p1bas7, #main .framer-1q4fmzq, #main .framer-1qybzgw, #main .framer-1rtxd8e, #main .framer-1tu8wj3, #main .framer-1v0hrr1, #main .framer-5the9u, #main .framer-6ol4sk, #main .framer-9d2ntr, #main .framer-lcjdvf, #main .framer-vkum9d, #main .framer-vyjw7, #main .framer-y17a2f, #main .framer-yv2ery { min-width: min(100%, 320px) !important; }
+  [data-framer-name="Signature"] p { --framer-font-size: 48px !important; }
+}
+@media (max-width: 809px) {
+  /* "Core Expertise": long lines wrap instead of being cut off. */
+  [data-framer-name="List"] > [data-framer-name="Item"] > [data-framer-component-type="RichTextContainer"] {
+    flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; white-space: normal !important;
+  }
+  /* iPhones zoom the page in when a field's text is smaller than 16px. */
+  input.framer-form-input, textarea.framer-form-input, select.framer-form-input, .pf-select__button { font-size: 16px !important; }
+  /* Footer links: same look, larger area to tap. */
+  [data-framer-name="Footer Links"] a { position: relative; }
+  [data-framer-name="Footer Links"] a::after { content: ""; position: absolute; inset: -12px -8px; }
+}
+/* The smallest phones: a few one-line texts are wider than their card. */
+@media (max-width: 359px) {
+  [data-framer-name="Hero"] > [data-framer-name="Name"] p,
+  [data-framer-name="Hero"] > [data-framer-name="Role"] p { --framer-font-size: 13px !important; }
+  #main .framer-bk22a4 p { font-size: 68px !important; }
+  [data-framer-name="Contact Text"] [data-framer-name="Script"] p { --framer-font-size: 44px !important; }
+  [data-framer-name="Contact Text"] [data-framer-name="Email"] { padding: 14px 18px !important; }
+  [data-framer-name="Contact Text"] [data-framer-name="Email"] p,
+  [data-framer-name="Skill Name"] p { --framer-font-size: 14px !important; }
+  [data-framer-name="Contact Form"] [data-framer-name="Submit Button"],
+  [data-framer-name="Contact Form"] button[type="submit"] { max-width: 100% !important; min-width: 0 !important; }
+  .pf-teach__card { padding: 28px 16px; }
+}

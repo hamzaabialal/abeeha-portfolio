@@ -451,3 +451,10 @@ a { color: inherit; }
 
 /* Project 04 card: dark n8n editor screenshot */
 .project-card__media--dark { background: var(--ash-800); }
+
+/* ---------- Phones: readable labels, larger area to tap ---------- */
+@media (max-width: 809px) {
+  .facts dt { font-size: 12px; }
+  .site-footer nav a, .breadcrumb a { position: relative; }
+  .site-footer nav a::after, .breadcrumb a::after { content: ""; position: absolute; inset: -12px -8px; }
+}
